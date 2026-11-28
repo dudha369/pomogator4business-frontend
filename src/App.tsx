@@ -89,21 +89,13 @@ export function App() {
       {session.status === 'booting' ? (
         <LoadingScreen />
       ) : session.status === 'auth_error' ? (
-        <ErrorScreen errorType="no_telegram" />
-      ) : session.status === 'session_expired' ? (
-        <ErrorScreen
-          errorType="session_expired"
-          onRetry={() => window.location.reload()}
-        />
-      ) : session.status === 'access_denied' ? (
-        <ErrorScreen errorType="access_denied" />
-      ) : session.status === 'maintenance' ? (
-        <ErrorScreen
-          errorType="maintenance"
-          onRetry={() => window.location.reload()}
-        />
+        <ErrorScreen kind="no_telegram" />
       ) : session.status === 'error' ? (
-        <ErrorScreen errorType={session.kind} onRetry={session.retry} />
+        <ErrorScreen
+          error={session.error}
+          onRetry={session.retry}
+          auto={session.auto}
+        />
       ) : (
         <NavBarContext.Provider value={{ setHidden: setNavBarHidden }}>
           <ScrollContainerContext.Provider value={scrollContainerRef}>

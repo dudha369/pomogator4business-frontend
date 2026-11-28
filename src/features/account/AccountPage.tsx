@@ -18,10 +18,11 @@ import {
   TIMEZONE_OPTIONS,
   timezoneLabel,
 } from '@/features/account/timezone';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 export function AccountPage() {
   const { t, locale } = useLocale();
-  const { data: account, isPending, isError, refetch } = useAccount();
+  const { data: account, isPending, isError, error, refetch } = useAccount();
 
   // Превью часов показывает текущую минуту: перечитываем на границе каждой минуты
   useEffect(() => {
@@ -82,11 +83,7 @@ export function AccountPage() {
     return <div className="page__status">{t('account.loading')}</div>;
   }
   if (isError) {
-    return (
-      <div className="page__status page__status--error">
-        {t('account.error')}
-      </div>
-    );
+    return <ErrorState error={error} onRetry={() => void refetch()} />;
   }
 
   const clockStyles = account.emoji_status.styles.filter(

@@ -1,6 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { ErrorScreen, type ErrorType } from '@/shared/ui/loading/ErrorScreen';
-import { isNetworkError } from '@/shared/lib/apiErrors';
+import { ErrorScreen } from '@/shared/ui/loading/ErrorScreen';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -9,10 +8,6 @@ interface ErrorBoundaryProps {
 interface State {
   hasError: boolean;
   error: Error | null;
-}
-
-function classifyError(error: Error | null): ErrorType {
-  return isNetworkError(error) ? 'network' : 'general';
 }
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
@@ -33,10 +28,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <ErrorScreen
-          errorType={classifyError(this.state.error)}
-          onRetry={this.handleRetry}
-        />
+        <ErrorScreen error={this.state.error} onRetry={this.handleRetry} />
       );
     }
     return this.props.children;

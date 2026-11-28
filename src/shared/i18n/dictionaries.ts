@@ -1,5 +1,6 @@
 import type { LocaleCode } from '@/shared/i18n/types';
 import * as common from '@/shared/i18n/common';
+import * as errors from '@/shared/i18n/errors';
 import * as account from '@/features/account/locales/account';
 import * as alerts from '@/features/alerts/locales/alerts';
 import * as archive from '@/features/archive/locales/archive';
@@ -16,6 +17,7 @@ import * as userbot from '@/features/userbot/locales/userbot';
 // пропущенный или лишний ключ в любом языке ломает `tsc`.
 const ru = {
   ...common.RU,
+  ...errors.RU,
   ...account.RU,
   ...alerts.RU,
   ...archive.RU,
@@ -39,6 +41,7 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
   ru,
   en: {
     ...common.EN,
+    ...errors.EN,
     ...account.EN,
     ...alerts.EN,
     ...archive.EN,
@@ -52,6 +55,7 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
   },
   uk: {
     ...common.UK,
+    ...errors.UK,
     ...account.UK,
     ...alerts.UK,
     ...archive.UK,

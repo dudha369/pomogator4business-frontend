@@ -1,8 +1,6 @@
 export const RU = {
   'account.title': 'Аккаунт',
   'account.loading': 'Загрузка...',
-  'account.error':
-    'Не удалось загрузить данные аккаунта. Откройте приложение через бота в Telegram.',
   'account.connectionSection': 'Бизнес-подключение',
   'account.owner': 'Владелец',
   'account.prefix': 'Префикс',
@@ -46,8 +44,6 @@ export const RU = {
 export const EN: Record<keyof typeof RU, string> = {
   'account.title': 'Account',
   'account.loading': 'Loading...',
-  'account.error':
-    "Couldn't load account data. Open the app via the bot in Telegram.",
   'account.connectionSection': 'Business connection',
   'account.owner': 'Owner',
   'account.prefix': 'Prefix',
@@ -92,8 +88,6 @@ export const EN: Record<keyof typeof RU, string> = {
 export const UK: Record<keyof typeof RU, string> = {
   'account.title': 'Акаунт',
   'account.loading': 'Завантаження...',
-  'account.error':
-    'Не вдалося завантажити дані акаунта. Відкрийте застосунок через бота в Telegram.',
   'account.connectionSection': 'Бізнес-підключення',
   'account.owner': 'Власник',
   'account.prefix': 'Префікс',

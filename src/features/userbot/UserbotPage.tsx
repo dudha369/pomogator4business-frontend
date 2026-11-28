@@ -12,6 +12,7 @@ import {
   useUserbot,
 } from '@/features/userbot/hooks/useUserbot';
 import { useLocale } from '@/shared/i18n';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 export function UserbotPage() {
   const { t } = useLocale();
@@ -25,9 +26,7 @@ export function UserbotPage() {
   }
   if (state.isError) {
     return (
-      <div className="page__status page__status--error">
-        {t('userbot.error')}
-      </div>
+      <ErrorState error={state.error} onRetry={() => void state.refetch()} />
     );
   }
 

@@ -8,10 +8,11 @@ import {
 } from '@/features/alerts/hooks/useAlerts';
 import { useLocale } from '@/shared/i18n';
 import { Section } from '@/shared/ui/Section';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 export function AlertsPage() {
   const { t } = useLocale();
-  const { data, isPending, isError } = useAlerts();
+  const { data, isPending, isError, error, refetch } = useAlerts();
   const dismiss = useDismissAlert();
   const mute = useMuteAlert();
   const unmute = useUnmuteAlert();
@@ -21,11 +22,7 @@ export function AlertsPage() {
     return <div className="page__status">{t('alerts.loading')}</div>;
   }
   if (isError) {
-    return (
-      <div className="page__status page__status--error">
-        {t('alerts.error')}
-      </div>
-    );
+    return <ErrorState error={error} onRetry={() => void refetch()} />;
   }
 
   return (

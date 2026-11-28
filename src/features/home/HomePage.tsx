@@ -7,18 +7,17 @@ import { HomeCounters } from '@/features/home/components/HomeCounters';
 import { HomeQuickToggles } from '@/features/home/components/HomeQuickToggles';
 import { RecentActivityItem } from '@/features/home/components/RecentActivityItem';
 import { PingBadge } from '@/features/ping/PingBadge';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 export function HomePage() {
   const { t } = useLocale();
-  const { data: summary, isPending, isError } = useHome();
+  const { data: summary, isPending, isError, error, refetch } = useHome();
 
   if (isPending) {
     return <div className="page__status">{t('home.loading')}</div>;
   }
   if (isError) {
-    return (
-      <div className="page__status page__status--error">{t('home.error')}</div>
-    );
+    return <ErrorState error={error} onRetry={() => void refetch()} />;
   }
 
   return (

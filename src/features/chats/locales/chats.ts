@@ -1,7 +1,6 @@
 export const RU = {
   'chats.title': 'Чаты',
   'chats.loading': 'Загрузка...',
-  'chats.error': 'Не удалось загрузить чаты.',
   'chats.empty':
     'Пока нет чатов: бот видит только те, где были сообщения после подключения.',
   'chats.readTitle': 'Прочитать чаты',
@@ -32,7 +31,6 @@ export const RU = {
 export const EN: Record<keyof typeof RU, string> = {
   'chats.title': 'Chats',
   'chats.loading': 'Loading...',
-  'chats.error': "Couldn't load chats.",
   'chats.empty':
     'No chats yet: the bot only sees chats with messages since it was connected.',
   'chats.readTitle': 'Mark chats as read',
@@ -63,7 +61,6 @@ export const EN: Record<keyof typeof RU, string> = {
 export const UK: Record<keyof typeof RU, string> = {
   'chats.title': 'Чати',
   'chats.loading': 'Завантаження...',
-  'chats.error': 'Не вдалося завантажити чати.',
   'chats.empty':
     'Поки немає чатів: бот бачить лише ті, де були повідомлення після підключення.',
   'chats.readTitle': 'Прочитати чати',

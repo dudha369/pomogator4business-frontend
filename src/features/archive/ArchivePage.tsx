@@ -16,6 +16,7 @@ import { ArchiveSettingsSheet } from '@/features/archive/components/ArchiveSetti
 import { groupAlbums } from '@/features/archive/groupAlbums';
 import type { ArchiveEntry, ArchiveFilters } from '@/features/archive/types';
 import { DEFAULT_ARCHIVE_FILTERS } from '@/features/archive/types';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 export function ArchivePage() {
   const { t } = useLocale();
@@ -132,9 +133,7 @@ export function ArchivePage() {
 
       {loading && <div className="page__status">{t('archive.loading')}</div>}
       {failed && (
-        <div className="page__status page__status--error">
-          {t('archive.error')}
-        </div>
+        <ErrorState error={list.error} onRetry={() => void list.refetch()} />
       )}
       {!loading && !failed && entries.length === 0 && (
         <div className="page__status">{t('archive.empty')}</div>

@@ -2,7 +2,6 @@ export const RU = {
   'alerts.title': 'Проблемы и настройки',
   'alerts.link': 'Проблемы и настройки',
   'alerts.loading': 'Загрузка…',
-  'alerts.error': 'Не удалось загрузить предупреждения',
   'alerts.empty': 'Проблем нет',
   'alerts.mutedTitle': 'Отключённые предупреждения',
   'alerts.mutedHint':
@@ -55,7 +54,6 @@ export const EN: Record<keyof typeof RU, string> = {
   'alerts.title': 'Problems and settings',
   'alerts.link': 'Problems and settings',
   'alerts.loading': 'Loading…',
-  'alerts.error': 'Could not load warnings',
   'alerts.empty': 'No problems',
   'alerts.mutedTitle': 'Muted warnings',
   'alerts.mutedHint': 'You muted these with "Don\'t show again".',
@@ -107,7 +105,6 @@ export const UK: Record<keyof typeof RU, string> = {
   'alerts.title': 'Проблеми та налаштування',
   'alerts.link': 'Проблеми та налаштування',
   'alerts.loading': 'Завантаження…',
-  'alerts.error': 'Не вдалося завантажити попередження',
   'alerts.empty': 'Проблем немає',
   'alerts.mutedTitle': 'Вимкнені попередження',
   'alerts.mutedHint':

@@ -97,7 +97,6 @@ export const RU = {
   'archive.chats.search': 'Поиск по названию',
   'archive.chats.loading': 'Загрузка...',
   'archive.chats.empty': 'Ничего не найдено.',
-  'archive.chats.error': 'Не удалось загрузить список.',
   'archive.chats.unavailable':
     'Юзербот сейчас недоступен. Подключите его или повторите через несколько секунд.',
   'archive.chats.openUserbot': 'Юзербот',
@@ -221,7 +220,6 @@ export const EN: Record<keyof typeof RU, string> = {
   'archive.chats.search': 'Search by name',
   'archive.chats.loading': 'Loading...',
   'archive.chats.empty': 'Nothing found.',
-  'archive.chats.error': 'Could not load the list.',
   'archive.chats.unavailable':
     'The userbot is unavailable right now. Connect it or try again in a few seconds.',
   'archive.chats.openUserbot': 'Userbot',
@@ -346,7 +344,6 @@ export const UK: Record<keyof typeof RU, string> = {
   'archive.chats.search': 'Пошук за назвою',
   'archive.chats.loading': 'Завантаження...',
   'archive.chats.empty': 'Нічого не знайдено.',
-  'archive.chats.error': 'Не вдалося завантажити список.',
   'archive.chats.unavailable':
     'Юзербот зараз недоступний. Підключіть його або повторіть за кілька секунд.',
   'archive.chats.openUserbot': 'Юзербот',

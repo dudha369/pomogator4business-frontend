@@ -17,6 +17,7 @@ import { ApiError } from '@/shared/api/client';
 import { ROUTES } from '@/shared/constants/routes';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import { useLocale } from '@/shared/i18n';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 const CARD =
   'divide-line border-line bg-card divide-y overflow-hidden rounded-2xl border';
@@ -45,7 +46,7 @@ export function ArchiveChatsPage() {
       save.mutate({ chatId, body: { kind, ...body } });
 
   const limited =
-    save.error instanceof ApiError && save.error.detail === 'limit_reached';
+    save.error instanceof ApiError && save.error.code === 'limit_reached';
   const used = rules.data?.groups_used ?? 0;
   const limit = rules.data?.groups_limit ?? null;
   const unavailable =
@@ -87,9 +88,13 @@ export function ArchiveChatsPage() {
             <div className="page__status">{t('archive.chats.loading')}</div>
           )}
           {(chats.isError || rules.isError) && (
-            <div className="page__status page__status--error">
-              {t('archive.chats.error')}
-            </div>
+            <ErrorState
+              error={chats.error ?? rules.error}
+              onRetry={() => {
+                void chats.refetch();
+                void rules.refetch();
+              }}
+            />
           )}
           {chats.data && rules.data && (
             <div className={CARD}>
@@ -132,9 +137,10 @@ export function ArchiveChatsPage() {
             </div>
           )}
           {dialogs.isError && !unavailable && (
-            <div className="page__status page__status--error">
-              {t('archive.chats.error')}
-            </div>
+            <ErrorState
+              error={dialogs.error}
+              onRetry={() => void dialogs.refetch()}
+            />
           )}
           {dialogs.data && dialogs.data.length === 0 && (
             <div className="page__status">{t('archive.chats.empty')}</div>

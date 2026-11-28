@@ -15,6 +15,7 @@ import {
 import type { MirrorStatus } from '@/features/settings/types';
 import { ACCENT_SCHEMES } from '@/shared/lib/accents';
 import { useThemeMode } from '@/shared/context/ThemeContext';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 export function SettingsPage() {
   const { t } = useLocale();
@@ -26,9 +27,13 @@ export function SettingsPage() {
   }
   if (settings.isError || mirror.isError) {
     return (
-      <div className="page__status page__status--error">
-        {t('settings.error')}
-      </div>
+      <ErrorState
+        error={settings.error ?? mirror.error}
+        onRetry={() => {
+          void settings.refetch();
+          void mirror.refetch();
+        }}
+      />
     );
   }
   return <SettingsContent mirror={mirror.data} prefix={settings.data.prefix} />;
@@ -78,7 +83,7 @@ function SettingsContent({
       const startFailed =
         error instanceof ApiError &&
         error.status === 503 &&
-        error.detail === 'start_failed';
+        error.code === 'start_failed';
       setMirrorError(
         t(
           startFailed
