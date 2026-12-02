@@ -10,7 +10,6 @@ export const RU = {
   'home.mirrorSetup': 'Настроить',
   'home.title': 'Обзор',
   'home.loading': 'Загрузка...',
-  'home.error': 'Не удалось загрузить сводку.',
   'home.connected': 'Бот подключён',
   'home.notConnected': 'Бот не подключён',
   'home.notConnectedHint':
@@ -37,7 +36,6 @@ export const EN: Record<keyof typeof RU, string> = {
   'home.mirrorSetup': 'Set up',
   'home.title': 'Overview',
   'home.loading': 'Loading...',
-  'home.error': "Couldn't load the summary.",
   'home.connected': 'Bot connected',
   'home.notConnected': 'Bot not connected',
   'home.notConnectedHint':
@@ -63,7 +61,6 @@ export const UK: Record<keyof typeof RU, string> = {
   'home.mirrorSetup': 'Налаштувати',
   'home.title': 'Огляд',
   'home.loading': 'Завантаження...',
-  'home.error': 'Не вдалося завантажити зведення.',
   'home.connected': 'Бот підключений',
   'home.notConnected': 'Бот не підключений',
   'home.notConnectedHint':

@@ -2,7 +2,6 @@ export const RU = {
   'userbot.title': 'Юзербот',
   'userbot.link': 'Юзербот',
   'userbot.loading': 'Загрузка…',
-  'userbot.error': 'Не удалось загрузить состояние',
   'userbot.actionError': 'Не получилось, попробуйте ещё раз',
   'userbot.intro':
     'Юзербот входит в ваш аккаунт как ещё одно устройство. Он нужен для архива групп и каналов, куда бизнес-бот не заглядывает.',
@@ -56,7 +55,6 @@ export const EN: Record<keyof typeof RU, string> = {
   'userbot.title': 'Userbot',
   'userbot.link': 'Userbot',
   'userbot.loading': 'Loading…',
-  'userbot.error': 'Could not load the state',
   'userbot.actionError': 'Something went wrong, please try again',
   'userbot.intro':
     'The userbot logs in to your account as one more device. It is used to archive groups and channels that the business bot cannot see.',
@@ -111,7 +109,6 @@ export const UK: Record<keyof typeof RU, string> = {
   'userbot.title': 'Юзербот',
   'userbot.link': 'Юзербот',
   'userbot.loading': 'Завантаження…',
-  'userbot.error': 'Не вдалося завантажити стан',
   'userbot.actionError': 'Не вийшло, спробуйте ще раз',
   'userbot.intro':
     'Юзербот входить у ваш акаунт як ще один пристрій. Він потрібен для архіву груп і каналів, куди бізнес-бот не заглядає.',

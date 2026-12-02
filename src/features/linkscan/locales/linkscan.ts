@@ -2,7 +2,6 @@ export const RU = {
   'linkscan.title': 'Проверка ссылок и файлов',
   'linkscan.link': 'Проверка ссылок и файлов',
   'linkscan.loading': 'Загрузка…',
-  'linkscan.error': 'Не удалось загрузить настройки',
   'linkscan.saveError': 'Не удалось сохранить, попробуйте ещё раз',
   'linkscan.intro':
     'Бот проверяет ссылки и файлы во входящих сообщениях, в том числе после редактирования, и пишет вам в личные сообщения, если что-то выглядит опасно. Проверка не идеальна: возможны ошибки в обе стороны.',
@@ -29,7 +28,6 @@ export const EN: Record<keyof typeof RU, string> = {
   'linkscan.title': 'Link and file checks',
   'linkscan.link': 'Link and file checks',
   'linkscan.loading': 'Loading…',
-  'linkscan.error': 'Could not load settings',
   'linkscan.saveError': 'Could not save, please try again',
   'linkscan.intro':
     'The bot checks links and files in incoming messages, including after edits, and writes to you privately if something looks dangerous. The check is not perfect: mistakes are possible both ways.',
@@ -56,7 +54,6 @@ export const UK: Record<keyof typeof RU, string> = {
   'linkscan.title': 'Перевірка посилань і файлів',
   'linkscan.link': 'Перевірка посилань і файлів',
   'linkscan.loading': 'Завантаження…',
-  'linkscan.error': 'Не вдалося завантажити налаштування',
   'linkscan.saveError': 'Не вдалося зберегти, спробуйте ще раз',
   'linkscan.intro':
     'Бот перевіряє посилання та файли у вхідних повідомленнях, зокрема після редагування, і пише вам в особисті повідомлення, якщо щось виглядає небезпечно. Перевірка не ідеальна: можливі помилки в обидва боки.',

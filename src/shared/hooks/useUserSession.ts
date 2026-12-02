@@ -1,27 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/api/queryKeys';
 import { localeApi } from '@/shared/api/locale';
-import {
-  onBlocked,
-  onUnauthorized,
-  type BlockedReason,
-} from '@/shared/api/request';
+import { onBlocked, type ApiError } from '@/shared/api/request';
 import { isInTelegram } from '@/shared/lib/telegramEnv';
-import {
-  getApiReason,
-  getApiStatus,
-  isNetworkError,
-} from '@/shared/lib/apiErrors';
+import type { AutoRetry } from '@/shared/hooks/useErrorView';
 import type { LocaleCode } from '@/shared/i18n/types';
 
 export type SessionState =
   | { status: 'booting' }
   | { status: 'auth_error' }
-  | { status: 'session_expired' }
-  | { status: 'access_denied' }
-  | { status: 'maintenance' }
-  | { status: 'error'; kind: 'network' | 'general'; retry: () => void }
+  | { status: 'error'; error: unknown; retry: () => void; auto?: AutoRetry }
   | { status: 'ready'; locale: LocaleCode };
 
 export function useSessionQuery(ready: boolean) {
@@ -31,6 +20,9 @@ export function useSessionQuery(ready: boolean) {
     queryKey: queryKeys.session,
     queryFn: ({ signal }) => localeApi.get(signal),
     enabled: ready && inTelegram,
+    // повторы ведёт диагностика (useErrorView): иначе холодный старт Render — это
+    // до полутора минут спиннера, прежде чем пользователь что-то увидит
+    retry: false,
   });
 
   return { ...query, inTelegram };
@@ -40,29 +32,40 @@ export function useUserSession(ready: boolean): SessionState {
   const { data, error, isLoading, refetch, inTelegram } =
     useSessionQuery(ready);
 
-  const [expired, setExpired] = useState(false);
-  useEffect(() => onUnauthorized(() => setExpired(true)), []);
-  const [blocked, setBlocked] = useState<BlockedReason | null>(null);
-  useEffect(() => onBlocked(setBlocked), []);
+  // сервер закрыл приложение целиком (сеанс, перерыв, доступ, бан)
+  const [fatal, setFatal] = useState<ApiError | null>(null);
+  useEffect(() => onBlocked(setFatal), []);
+
+  // счётчик автоповторов живёт здесь: после refetch экран ошибки на миг пропадает
+  const attempts = useRef(0);
+  useEffect(() => {
+    if (data) attempts.current = 0;
+  }, [data]);
+  const next = useCallback(() => {
+    attempts.current += 1;
+    void refetch();
+  }, [refetch]);
+  const retry = useCallback(() => {
+    attempts.current = 0;
+    void refetch();
+  }, [refetch]);
 
   if (!ready || (inTelegram && isLoading)) return { status: 'booting' };
   if (!inTelegram) return { status: 'auth_error' };
-  if (expired || getApiStatus(error) === 401) {
-    return { status: 'session_expired' };
-  }
-  if (blocked) return { status: blocked };
-  if (getApiStatus(error) === 403) return { status: 'access_denied' };
-  if (
-    getApiStatus(error) === 503 &&
-    getApiReason(error) === 'maintenance_mode'
-  ) {
-    return { status: 'maintenance' };
+  if (fatal) {
+    // сеанс и перерыв лечит только перезапуск мини-приложения
+    return {
+      status: 'error',
+      error: fatal,
+      retry: () => window.location.reload(),
+    };
   }
   if (error || !data) {
     return {
       status: 'error',
-      kind: isNetworkError(error) ? 'network' : 'general',
-      retry: () => void refetch(),
+      error,
+      retry,
+      auto: { attempt: attempts.current, next },
     };
   }
 

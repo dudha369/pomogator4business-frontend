@@ -2,7 +2,6 @@ export const RU = {
   'alerts.title': 'Проблемы и настройки',
   'alerts.link': 'Проблемы и настройки',
   'alerts.loading': 'Загрузка…',
-  'alerts.error': 'Не удалось загрузить предупреждения',
   'alerts.empty': 'Проблем нет',
   'alerts.mutedTitle': 'Отключённые предупреждения',
   'alerts.mutedHint':
@@ -49,13 +48,14 @@ export const RU = {
   'alert.limit_reached.title': 'Лимит тарифа: {label}',
   'alert.limit_reached.text':
     'Достигнут лимит ({limit}) на тарифе «{plan}». {effect}',
+  'alert.module_locked.title': 'Недоступно на вашем тарифе: {label}',
+  'alert.module_locked.text': '{effect}\n\nВаш тариф: «{plan}».',
 };
 
 export const EN: Record<keyof typeof RU, string> = {
   'alerts.title': 'Problems and settings',
   'alerts.link': 'Problems and settings',
   'alerts.loading': 'Loading…',
-  'alerts.error': 'Could not load warnings',
   'alerts.empty': 'No problems',
   'alerts.mutedTitle': 'Muted warnings',
   'alerts.mutedHint': 'You muted these with "Don\'t show again".',
@@ -101,13 +101,14 @@ export const EN: Record<keyof typeof RU, string> = {
   'alert.limit_reached.title': 'Plan limit: {label}',
   'alert.limit_reached.text':
     'The limit ({limit}) of the “{plan}” plan is reached. {effect}',
+  'alert.module_locked.title': 'Not available on your plan: {label}',
+  'alert.module_locked.text': '{effect}\n\nYour plan: “{plan}”.',
 };
 
 export const UK: Record<keyof typeof RU, string> = {
   'alerts.title': 'Проблеми та налаштування',
   'alerts.link': 'Проблеми та налаштування',
   'alerts.loading': 'Завантаження…',
-  'alerts.error': 'Не вдалося завантажити попередження',
   'alerts.empty': 'Проблем немає',
   'alerts.mutedTitle': 'Вимкнені попередження',
   'alerts.mutedHint':
@@ -153,4 +154,6 @@ export const UK: Record<keyof typeof RU, string> = {
   'alert.limit_reached.title': 'Ліміт тарифу: {label}',
   'alert.limit_reached.text':
     'Досягнуто ліміт ({limit}) на тарифі «{plan}». {effect}',
+  'alert.module_locked.title': 'Недоступно на вашому тарифі: {label}',
+  'alert.module_locked.text': '{effect}\n\nВаш тариф: «{plan}».',
 };

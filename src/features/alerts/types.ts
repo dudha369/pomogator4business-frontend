@@ -16,6 +16,7 @@ const ALERT_CODES = [
   'dangerous_file',
   'file_unchecked',
   'limit_reached',
+  'module_locked',
 ] as const;
 
 export type AlertCode = (typeof ALERT_CODES)[number];

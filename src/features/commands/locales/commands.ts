@@ -15,8 +15,6 @@ export const RU = {
   'commandModal.aliasFailed': 'Не удалось сохранить алиас. Попробуйте позже.',
   'commands.title': 'Команды',
   'commands.loading': 'Загрузка...',
-  'commands.error':
-    'Не удалось загрузить список команд. Проверьте подключение к серверу.',
   'commandModal.enabled': 'Модуль включён',
   'commandModal.about': 'Описание',
   'commandModal.usage': 'Пример использования',
@@ -39,8 +37,6 @@ export const EN: Record<keyof typeof RU, string> = {
   'commandModal.aliasFailed': "Couldn't save the alias. Try again later.",
   'commands.title': 'Commands',
   'commands.loading': 'Loading...',
-  'commands.error':
-    "Couldn't load the command list. Check your connection to the server.",
   'commandModal.enabled': 'Module enabled',
   'commandModal.about': 'About',
   'commandModal.usage': 'Usage',
@@ -63,8 +59,6 @@ export const UK: Record<keyof typeof RU, string> = {
   'commandModal.aliasFailed': 'Не вдалося зберегти аліас. Спробуйте пізніше.',
   'commands.title': 'Команди',
   'commands.loading': 'Завантаження...',
-  'commands.error':
-    "Не вдалося завантажити список команд. Перевірте з'єднання із сервером.",
   'commandModal.enabled': 'Модуль увімкнено',
   'commandModal.about': 'Опис',
   'commandModal.usage': 'Приклад використання',

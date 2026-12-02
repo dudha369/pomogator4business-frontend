@@ -8,6 +8,7 @@ import { PROVIDER_NAMES } from '@/features/linkscan/types';
 import { useLocale } from '@/shared/i18n';
 import { Section } from '@/shared/ui/Section';
 import { Switch } from '@/shared/ui/Switch';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 const CARD =
   'divide-line border-line bg-card divide-y overflow-hidden rounded-2xl border';
@@ -24,9 +25,7 @@ export function LinkscanPage() {
   }
   if (state.isError) {
     return (
-      <div className="page__status page__status--error">
-        {t('linkscan.error')}
-      </div>
+      <ErrorState error={state.error} onRetry={() => void state.refetch()} />
     );
   }
 

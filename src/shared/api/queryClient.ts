@@ -4,7 +4,10 @@ import { ApiError } from '@/shared/api/request';
 function shouldRetry(failureCount: number, error: unknown): boolean {
   if (error instanceof ApiError) {
     if (error.isNetworkError) return failureCount < 2;
-    if (error.reason === 'maintenance_mode') return false;
+    // перерыв и лимит частоты повторами не лечатся (у 429 есть retry_after)
+    if (error.code === 'maintenance' || error.code === 'rate_limited') {
+      return false;
+    }
     const status = error.status ?? 0;
     if (status === 408 || status === 429 || status >= 500) {
       return failureCount < 2;

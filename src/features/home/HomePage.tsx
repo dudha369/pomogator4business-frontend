@@ -2,23 +2,23 @@ import { Link } from 'react-router-dom';
 
 import { ROUTES } from '@/shared/constants/routes';
 import { useLocale } from '@/shared/i18n';
+import { AdminLink } from '@/features/admin/components/AdminLink';
 import { useHome } from '@/features/home/hooks/useHome';
 import { HomeCounters } from '@/features/home/components/HomeCounters';
 import { HomeQuickToggles } from '@/features/home/components/HomeQuickToggles';
 import { RecentActivityItem } from '@/features/home/components/RecentActivityItem';
 import { PingBadge } from '@/features/ping/PingBadge';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 export function HomePage() {
   const { t } = useLocale();
-  const { data: summary, isPending, isError } = useHome();
+  const { data: summary, isPending, isError, error, refetch } = useHome();
 
   if (isPending) {
     return <div className="page__status">{t('home.loading')}</div>;
   }
   if (isError) {
-    return (
-      <div className="page__status page__status--error">{t('home.error')}</div>
-    );
+    return <ErrorState error={error} onRetry={() => void refetch()} />;
   }
 
   return (
@@ -87,6 +87,8 @@ export function HomePage() {
         <span>{t('userbot.link')}</span>
         <span className="text-accent text-sm">→</span>
       </Link>
+
+      <AdminLink />
 
       <HomeQuickToggles
         emojiStatusEnabled={summary.emoji_status_enabled}

@@ -3,10 +3,11 @@ import { useChats, useToggleFavorite } from '@/features/chats/hooks/useChats';
 import { ChatRow } from '@/features/chats/components/ChatRow';
 import { ReadAllPanel } from '@/features/chats/components/ReadAllPanel';
 import type { ChatItem } from '@/features/chats/types';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 export function ChatsPage() {
   const { t } = useLocale();
-  const { data: chats = [], isPending, isError } = useChats();
+  const { data: chats = [], isPending, isError, error, refetch } = useChats();
   const toggleFavorite = useToggleFavorite();
 
   function handleToggleFavorite(chat: ChatItem) {
@@ -30,11 +31,7 @@ export function ChatsPage() {
       <ReadAllPanel />
 
       {isPending && <div className="page__status">{t('chats.loading')}</div>}
-      {isError && (
-        <div className="page__status page__status--error">
-          {t('chats.error')}
-        </div>
-      )}
+      {isError && <ErrorState error={error} onRetry={() => void refetch()} />}
       {!isPending && !isError && chats.length === 0 && (
         <div className="page__status">{t('chats.empty')}</div>
       )}

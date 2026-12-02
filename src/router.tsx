@@ -35,6 +35,13 @@ export const router = createBrowserRouter([
               })),
           },
           {
+            path: 'archive/chats',
+            lazy: () =>
+              import('@/features/archive/ArchiveChatsPage').then((m) => ({
+                Component: m.ArchiveChatsPage,
+              })),
+          },
+          {
             path: 'chats',
             lazy: () =>
               import('@/features/chats/ChatsPage').then((m) => ({
@@ -53,6 +60,20 @@ export const router = createBrowserRouter([
             lazy: () =>
               import('@/features/alerts/AlertsPage').then((m) => ({
                 Component: m.AlertsPage,
+              })),
+          },
+          {
+            path: 'admin',
+            lazy: () =>
+              import('@/features/admin/AdminPage').then((m) => ({
+                Component: m.AdminPage,
+              })),
+          },
+          {
+            path: 'admin/users/:userId',
+            lazy: () =>
+              import('@/features/admin/AdminUserPage').then((m) => ({
+                Component: m.AdminUserPage,
               })),
           },
           {

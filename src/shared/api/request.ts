@@ -1,11 +1,12 @@
 import axios, { type AxiosError } from 'axios';
 import { initData, retrieveRawInitData } from '@tma.js/sdk-react';
+import { ApiError, apiErrorFromResponse } from '@/shared/api/ApiError';
+import { API_BASE_URL } from '@/shared/api/config';
+import { GLOBAL_BLOCK_CODES } from '@/shared/lib/errorCatalog';
 
 type Method = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
 
-export const API_BASE_URL: string = (
-  import.meta.env.VITE_API_BASE_URL ?? ''
-).replace(/\/+$/, '');
+export { API_BASE_URL, ApiError };
 
 const INIT_DATA_HEADER = 'X-Telegram-Init-Data';
 
@@ -26,87 +27,31 @@ export function initDataHeader(): Record<string, string> {
   return raw ? { [INIT_DATA_HEADER]: raw } : {};
 }
 
-export class ApiError extends Error {
-  readonly status: number | undefined;
-  readonly detail: string | undefined;
-  readonly reason: string | undefined;
-  readonly isNetworkError: boolean;
-  readonly isTimeout: boolean;
-
-  constructor(init: {
-    status?: number;
-    detail?: string;
-    reason?: string;
-    isNetworkError?: boolean;
-    isTimeout?: boolean;
-  }) {
-    super(
-      init.status
-        ? `API error ${init.status}${init.detail ? `: ${init.detail}` : ''}`
-        : init.isTimeout
-          ? 'API timeout'
-          : 'Network Error',
-    );
-    this.name = 'ApiError';
-    this.status = init.status;
-    this.detail = init.detail;
-    this.reason = init.reason;
-    this.isNetworkError = init.isNetworkError ?? false;
-    this.isTimeout = init.isTimeout ?? false;
-  }
-}
-
-function parseDetail(data: unknown): { detail?: string; reason?: string } {
-  const detail = (data as { detail?: unknown } | null)?.detail;
-  if (typeof detail === 'string') return { detail };
-  if (detail && typeof detail === 'object' && !Array.isArray(detail)) {
-    const reason = (detail as { reason?: unknown }).reason;
-    return typeof reason === 'string' ? { reason } : {};
-  }
-  return {};
-}
-
 function toApiError(error: AxiosError): ApiError {
-  if (error.response) {
+  const response = error.response;
+  if (!response) {
     return new ApiError({
-      status: error.response.status,
-      ...parseDetail(error.response.data),
+      isNetworkError: true,
+      isTimeout: error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT',
     });
   }
-  return new ApiError({
-    isNetworkError: true,
-    isTimeout: error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT',
-  });
+  return apiErrorFromResponse(response.status, response.data, response.headers);
 }
 
 const authEvents = new EventTarget();
 
-export function onUnauthorized(callback: () => void): () => void {
-  const handler = () => callback();
-  authEvents.addEventListener('unauthorized', handler);
-  return () => authEvents.removeEventListener('unauthorized', handler);
-}
-
-export type BlockedReason = 'maintenance' | 'access_denied';
-
-/** Сервер закрыл API посреди сессии (режим обслуживания / доступ отозван). */
-export function onBlocked(
-  callback: (reason: BlockedReason) => void,
-): () => void {
+/** Сервер закрыл приложение целиком (сеанс устарел, перерыв, доступ отозван,
+ * бан): экран ошибки вместо приложения, а не сбой одной страницы. */
+export function onBlocked(callback: (error: ApiError) => void): () => void {
   const handler = (event: Event) =>
-    callback((event as CustomEvent<BlockedReason>).detail);
+    callback((event as CustomEvent<ApiError>).detail);
   authEvents.addEventListener('blocked', handler);
   return () => authEvents.removeEventListener('blocked', handler);
 }
 
-function blockedReason(error: ApiError): BlockedReason | null {
-  if (error.status === 503 && error.reason === 'maintenance_mode') {
-    return 'maintenance';
-  }
-  if (error.status === 403 && error.reason === 'access_denied') {
-    return 'access_denied';
-  }
-  return null;
+function blocksApp(error: ApiError): boolean {
+  if (error.code) return GLOBAL_BLOCK_CODES.has(error.code);
+  return error.status === 401;
 }
 
 const http = axios.create({
@@ -127,12 +72,10 @@ http.interceptors.response.use(
     if (!axios.isAxiosError(error)) return Promise.reject(error);
 
     const apiError = toApiError(error);
-    if (apiError.status === 401) {
-      authEvents.dispatchEvent(new Event('unauthorized'));
-    }
-    const blocked = blockedReason(apiError);
-    if (blocked) {
-      authEvents.dispatchEvent(new CustomEvent('blocked', { detail: blocked }));
+    if (blocksApp(apiError)) {
+      authEvents.dispatchEvent(
+        new CustomEvent('blocked', { detail: apiError }),
+      );
     }
     return Promise.reject(apiError);
   },

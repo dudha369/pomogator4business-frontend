@@ -1,8 +1,6 @@
 export const RU = {
   'settings.title': 'Настройки',
   'settings.loading': 'Загрузка...',
-  'settings.error':
-    'Не удалось загрузить настройки. Откройте приложение через бота в Telegram.',
   'settings.prefixSection': 'Префикс команд',
   'settings.save': 'Сохранить',
   'settings.saving': 'Сохраняю...',
@@ -30,8 +28,6 @@ export const RU = {
 export const EN: Record<keyof typeof RU, string> = {
   'settings.title': 'Settings',
   'settings.loading': 'Loading...',
-  'settings.error':
-    "Couldn't load settings. Open the app via the bot in Telegram.",
   'settings.prefixSection': 'Command prefix',
   'settings.save': 'Save',
   'settings.saving': 'Saving...',
@@ -58,8 +54,6 @@ export const EN: Record<keyof typeof RU, string> = {
 export const UK: Record<keyof typeof RU, string> = {
   'settings.title': 'Налаштування',
   'settings.loading': 'Завантаження...',
-  'settings.error':
-    'Не вдалося завантажити налаштування. Відкрийте застосунок через бота в Telegram.',
   'settings.prefixSection': 'Префікс команд',
   'settings.save': 'Зберегти',
   'settings.saving': 'Зберігаю...',

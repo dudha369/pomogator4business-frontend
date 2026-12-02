@@ -6,6 +6,7 @@ import { CommandModal } from '@/features/commands/components/CommandModal/Comman
 import { useCommands } from '@/features/commands/hooks/useCommands';
 import { useSettings } from '@/features/settings/hooks/useSettings';
 import type { Command } from '@/features/commands/types';
+import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
 export function CommandsPage() {
   const { t, locale } = useLocale();
@@ -34,9 +35,13 @@ export function CommandsPage() {
 
       {isPending && <div className="page__status">{t('commands.loading')}</div>}
       {isError && (
-        <div className="page__status page__status--error">
-          {t('commands.error')}
-        </div>
+        <ErrorState
+          error={commands.error ?? settings.error}
+          onRetry={() => {
+            void commands.refetch();
+            void settings.refetch();
+          }}
+        />
       )}
 
       {!isPending && !isError && (
