@@ -9,6 +9,7 @@ export const ROUTES = {
   alerts: '/alerts',
   linkscan: '/linkscan',
   userbot: '/userbot',
+  admin: '/admin',
 } as const;
 
 export const ROOT_PATHS: readonly string[] = [

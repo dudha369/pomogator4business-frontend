@@ -63,6 +63,20 @@ export const router = createBrowserRouter([
               })),
           },
           {
+            path: 'admin',
+            lazy: () =>
+              import('@/features/admin/AdminPage').then((m) => ({
+                Component: m.AdminPage,
+              })),
+          },
+          {
+            path: 'admin/users/:userId',
+            lazy: () =>
+              import('@/features/admin/AdminUserPage').then((m) => ({
+                Component: m.AdminUserPage,
+              })),
+          },
+          {
             path: 'linkscan',
             lazy: () =>
               import('@/features/linkscan/LinkscanPage').then((m) => ({

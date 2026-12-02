@@ -25,6 +25,11 @@ export const queryKeys = {
     ['userbot', 'dialogs', query, kind] as const,
   chatInfo: (userId: number) => ['chat-info', userId] as const,
   avatar: (userId: number) => ['avatar', userId] as const,
+  admin: ['admin'] as const,
+  adminMe: ['admin', 'me'] as const,
+  adminUsers: (filters: unknown) => ['admin', 'users', filters] as const,
+  adminUser: (id: number) => ['admin', 'user', id] as const,
+  appStatus: ['app-status'] as const,
   ping: ['ping'] as const,
   pingDeep: ['ping', 'deep'] as const,
 };

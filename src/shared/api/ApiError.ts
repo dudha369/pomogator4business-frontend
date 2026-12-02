@@ -11,6 +11,8 @@ interface ApiErrorInit {
   until?: number;
   /** Текст от сервера (причина бана, объявление о перерыве). */
   message?: string;
+  /** Уточнение предметной ошибки (`self`, `staff_target`, `confirm_required`…). */
+  reason?: string;
   isNetworkError?: boolean;
   isTimeout?: boolean;
 }
@@ -22,6 +24,7 @@ export class ApiError extends Error {
   readonly retryAfter: number | undefined;
   readonly until: number | undefined;
   readonly serverMessage: string | undefined;
+  readonly reason: string | undefined;
   readonly isNetworkError: boolean;
   readonly isTimeout: boolean;
 
@@ -40,6 +43,7 @@ export class ApiError extends Error {
     this.retryAfter = init.retryAfter;
     this.until = init.until;
     this.serverMessage = init.message;
+    this.reason = init.reason;
     this.isNetworkError = init.isNetworkError ?? false;
     this.isTimeout = init.isTimeout ?? false;
   }
@@ -66,5 +70,6 @@ export function apiErrorFromResponse(
     retryAfter: num(body.retry_after),
     until: num(body.until),
     message: str(body.message),
+    reason: str(body.reason),
   });
 }

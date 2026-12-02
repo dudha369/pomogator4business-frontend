@@ -28,6 +28,7 @@ describe('таблица кодов бэкенда', () => {
       'consent_required',
       'not_waiting_password',
       'userbot_unavailable',
+      'admin_forbidden',
     ] as const) {
       expect(ERROR_KIND_BY_CODE[code]).toBeNull();
     }

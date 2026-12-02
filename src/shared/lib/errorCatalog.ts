@@ -63,6 +63,7 @@ export const ERROR_KIND_BY_CODE: Record<ApiErrorCode, ErrorKind | null> = {
   consent_required: null,
   not_waiting_password: null,
   userbot_unavailable: null,
+  admin_forbidden: null,
 };
 
 /** Ответ без кода (старый бэкенд, прокси хостинга): вид по статусу. */

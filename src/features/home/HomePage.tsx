@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { ROUTES } from '@/shared/constants/routes';
 import { useLocale } from '@/shared/i18n';
+import { AdminLink } from '@/features/admin/components/AdminLink';
 import { useHome } from '@/features/home/hooks/useHome';
 import { HomeCounters } from '@/features/home/components/HomeCounters';
 import { HomeQuickToggles } from '@/features/home/components/HomeQuickToggles';
@@ -86,6 +87,8 @@ export function HomePage() {
         <span>{t('userbot.link')}</span>
         <span className="text-accent text-sm">→</span>
       </Link>
+
+      <AdminLink />
 
       <HomeQuickToggles
         emojiStatusEnabled={summary.emoji_status_enabled}
