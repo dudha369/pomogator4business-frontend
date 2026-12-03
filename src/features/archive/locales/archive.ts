@@ -82,6 +82,9 @@ export const RU = {
   'archive.settings.ownEditsHint':
     'По умолчанию бот сообщает только об изменениях сообщений собеседника.',
   'archive.settings.ownEdits': 'Изменения моих сообщений',
+  'archive.settings.rescueHint':
+    'Если вы ответили на сообщение с исчезающим медиа, бот сохранит файл и пришлёт его вам в личку.',
+  'archive.settings.rescue': 'Присылать исчезающие медиа',
   'archive.chats.link': 'Чаты архива',
   'archive.chats.title': 'Чаты архива',
   'archive.chats.tabPrivate': 'Личные',
@@ -205,6 +208,9 @@ export const EN: Record<keyof typeof RU, string> = {
   'archive.settings.ownEditsHint':
     'By default the bot reports only edits made by the other person.',
   'archive.settings.ownEdits': 'Edits of my own messages',
+  'archive.settings.rescueHint':
+    'If you reply to a message with vanishing media, the bot saves the file and sends it to you.',
+  'archive.settings.rescue': 'Send vanishing media to me',
   'archive.chats.link': 'Archive chats',
   'archive.chats.title': 'Archive chats',
   'archive.chats.tabPrivate': 'Private',
@@ -329,6 +335,9 @@ export const UK: Record<keyof typeof RU, string> = {
   'archive.settings.ownEditsHint':
     'За замовчуванням бот повідомляє лише про зміни повідомлень співрозмовника.',
   'archive.settings.ownEdits': 'Зміни моїх повідомлень',
+  'archive.settings.rescueHint':
+    'Якщо ви відповіли на повідомлення зі зникаючим медіа, бот збереже файл і надішле його вам.',
+  'archive.settings.rescue': 'Надсилати зникаючі медіа',
   'archive.chats.link': 'Чати архіву',
   'archive.chats.title': 'Чати архіву',
   'archive.chats.tabPrivate': 'Особисті',
