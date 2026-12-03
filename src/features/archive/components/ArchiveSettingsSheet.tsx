@@ -176,6 +176,12 @@ export function ArchiveSettingsSheet({ open, onClose }: Props) {
               title={t('archive.settings.ownEdits')}
             />
             <Row
+              checked={prefs.rescue_media}
+              hint={t('archive.settings.rescueHint')}
+              onChange={toggle('rescue_media')}
+              title={t('archive.settings.rescue')}
+            />
+            <Row
               checked={prefs.location_map}
               disabled={!prefs.rich}
               hint={t('archive.settings.mapHint')}
