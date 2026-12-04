@@ -13,6 +13,7 @@ export type ErrorKind =
   | 'session_expired'
   | 'not_allowed'
   | 'banned'
+  | 'frozen'
   | 'feature_disabled'
   | 'limit_reached'
   | 'not_found'
@@ -30,6 +31,7 @@ export const ERROR_KINDS = Object.keys({
   session_expired: true,
   not_allowed: true,
   banned: true,
+  frozen: true,
   feature_disabled: true,
   limit_reached: true,
   not_found: true,
@@ -48,6 +50,7 @@ export const ERROR_KIND_BY_CODE: Record<ApiErrorCode, ErrorKind | null> = {
   session_expired: 'session_expired',
   not_allowed: 'not_allowed',
   banned: 'banned',
+  frozen: 'frozen',
   feature_disabled: 'feature_disabled',
   limit_reached: 'limit_reached',
   rate_limited: 'rate_limited',

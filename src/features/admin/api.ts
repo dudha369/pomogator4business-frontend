@@ -47,6 +47,10 @@ export const banUser = (v: {
   });
 export const unbanUser = (id: number) =>
   apiPost(`${base}/users/${id}/unban`, {});
+export const freezeUser = (id: number) =>
+  apiPost(`${base}/users/${id}/freeze`, {});
+export const unfreezeUser = (id: number) =>
+  apiPost(`${base}/users/${id}/unfreeze`, {});
 export const warnUser = (v: { id: number; reason: string | null }) =>
   apiPost(`${base}/users/${v.id}/warn`, { reason: v.reason });
 export const saveNote = (v: { id: number; note: string | null }) =>

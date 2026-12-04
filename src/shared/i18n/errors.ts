@@ -12,6 +12,8 @@ export const RU = {
   'errors.copied': 'Скопировано',
   'errors.unexpected.code': 'Код ошибки',
   'errors.maintenance.until': 'Ориентировочно до {time}',
+  'errors.frozen.until':
+    'Ограничение действует до {time}; архив продолжает записываться',
   'errors.banned.until': 'Ограничение действует до {time}',
   'errors.banned.forever': 'Ограничение бессрочное',
   'errors.rate_limited.again': 'Повторите',
@@ -59,6 +61,12 @@ export const RU = {
   'errors.banned.todo1': 'Дождитесь окончания срока, если он указан',
   'errors.banned.todo2': 'Если это ошибка, обратитесь к администратору сервиса',
 
+  'errors.frozen.title': 'Временное ограничение',
+  'errors.frozen.reason':
+    'Работа сервиса для вашего аккаунта временно ограничена из-за необычной активности',
+  'errors.frozen.todo1':
+    'Подождите окончания срока: архив всё это время продолжает записываться',
+  'errors.frozen.todo2': 'Если это ошибка, обратитесь к администратору сервиса',
   'errors.feature_disabled.title': 'Функция отключена',
   'errors.feature_disabled.reason':
     'Администратор временно выключил эту функцию',
@@ -104,6 +112,8 @@ export const EN: Record<keyof typeof RU, string> = {
   'errors.copied': 'Copied',
   'errors.unexpected.code': 'Error code',
   'errors.maintenance.until': 'Expected until {time}',
+  'errors.frozen.until':
+    'The restriction lasts until {time}; your archive keeps recording',
   'errors.banned.until': 'The restriction lasts until {time}',
   'errors.banned.forever': 'The restriction is permanent',
   'errors.rate_limited.again': 'Try again',
@@ -156,6 +166,13 @@ export const EN: Record<keyof typeof RU, string> = {
   'errors.banned.todo2':
     'If this is a mistake, contact the service administrator',
 
+  'errors.frozen.title': 'Temporarily restricted',
+  'errors.frozen.reason':
+    'The service is temporarily restricted for your account because of unusual activity',
+  'errors.frozen.todo1':
+    'Wait until it ends: your archive keeps recording meanwhile',
+  'errors.frozen.todo2':
+    'If this is a mistake, contact the service administrator',
   'errors.feature_disabled.title': 'Feature turned off',
   'errors.feature_disabled.reason':
     'The administrator has temporarily turned this feature off',
@@ -201,6 +218,7 @@ export const UK: Record<keyof typeof RU, string> = {
   'errors.copied': 'Скопійовано',
   'errors.unexpected.code': 'Код помилки',
   'errors.maintenance.until': 'Орієнтовно до {time}',
+  'errors.frozen.until': 'Обмеження діє до {time}; архів і далі записується',
   'errors.banned.until': 'Обмеження діє до {time}',
   'errors.banned.forever': 'Обмеження безстрокове',
   'errors.rate_limited.again': 'Повторіть',
@@ -248,6 +266,13 @@ export const UK: Record<keyof typeof RU, string> = {
   'errors.banned.todo2':
     'Якщо це помилка, зверніться до адміністратора сервісу',
 
+  'errors.frozen.title': 'Тимчасове обмеження',
+  'errors.frozen.reason':
+    'Роботу сервісу для вашого акаунта тимчасово обмежено через незвичну активність',
+  'errors.frozen.todo1':
+    'Зачекайте завершення терміну: архів увесь цей час записується',
+  'errors.frozen.todo2':
+    'Якщо це помилка, зверніться до адміністратора сервісу',
   'errors.feature_disabled.title': 'Функцію вимкнено',
   'errors.feature_disabled.reason':
     'Адміністратор тимчасово вимкнув цю функцію',

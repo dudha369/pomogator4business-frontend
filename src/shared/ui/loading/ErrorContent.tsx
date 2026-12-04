@@ -13,6 +13,7 @@ import {
   SearchX,
   ServerOff,
   ShieldAlert,
+  Snowflake,
   Timer,
   WifiOff,
   Wrench,
@@ -42,6 +43,7 @@ const VIEW: Record<
   session_expired: { Icon: KeyRound, sticker: 'error_crying', action: 'retry' },
   not_allowed: { Icon: Lock, sticker: 'error_forbidden', action: 'bot' },
   banned: { Icon: Ban, sticker: 'error_forbidden', action: 'none' },
+  frozen: { Icon: Snowflake, sticker: 'error_forbidden', action: 'retry' },
   feature_disabled: {
     Icon: PowerOff,
     sticker: 'error_forbidden',
@@ -91,12 +93,18 @@ export function ErrorContent({ kind, info, onRetry, compact }: Props) {
 
   // строка причины: у перерыва и ограничения текст приходит от администратора
   let reason = t(`errors.${kind}.reason`);
-  if ((kind === 'maintenance' || kind === 'banned') && info.message) {
+  if (
+    (kind === 'maintenance' || kind === 'banned' || kind === 'frozen') &&
+    info.message
+  ) {
     reason = info.message;
   }
   const extra: string[] = [];
   if (kind === 'maintenance' && info.until) {
     extra.push(t('errors.maintenance.until', { time: when(info.until) }));
+  }
+  if (kind === 'frozen' && info.until) {
+    extra.push(t('errors.frozen.until', { time: when(info.until) }));
   }
   if (kind === 'banned') {
     extra.push(

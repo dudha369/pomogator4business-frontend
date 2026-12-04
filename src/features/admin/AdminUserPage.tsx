@@ -5,7 +5,9 @@ import {
   banUser,
   saveNote,
   setLabel,
+  freezeUser,
   unbanUser,
+  unfreezeUser,
   userAction,
   warnUser,
 } from '@/features/admin/api';
@@ -30,7 +32,15 @@ import { ROUTES } from '@/shared/constants/routes';
 import { useLocale } from '@/shared/i18n';
 import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
-const LABELS = ['vip', 'beta', 'suspicious'] as const;
+const LABELS = ['vip', 'beta', 'suspicious', 'trusted'] as const;
+const SIGNAL_KINDS = [
+  'rate_limited',
+  'cmd_burst',
+  'mirror_attempt',
+  'userbot_login',
+  'archive_export',
+  'rules_change',
+] as const;
 const DURATIONS: BanDuration[] = ['1h', '1d', '7d', 'perm'];
 
 type Sheet = 'ban' | 'warn' | 'disconnect-userbot' | 'disconnect-mirror' | null;
@@ -44,6 +54,8 @@ export function AdminUserPage() {
 
   const ban = useAdminAction(banUser);
   const unban = useAdminAction(unbanUser);
+  const freeze = useAdminAction(freezeUser);
+  const unfreeze = useAdminAction(unfreezeUser);
   const warn = useAdminAction(warnUser);
   const note = useAdminAction(saveNote);
   const label = useAdminAction(setLabel);
@@ -126,6 +138,16 @@ export function AdminUserPage() {
         </div>
       )}
 
+      {c.freeze && (
+        <div className="mb-4 rounded-2xl border border-sky-500/40 bg-sky-500/10 px-4 py-3 text-sm text-sky-500">
+          🧊{' '}
+          {t(c.freeze.auto ? 'admin.card.frozenAuto' : 'admin.card.frozen', {
+            date: formatDate(c.freeze.until),
+          })}
+          {c.freeze.reason && ` — ${c.freeze.reason}`}
+        </div>
+      )}
+
       <div className={`${CARD} mb-4`}>
         {rows.map(([k, v]) => (
           <div className={ROW} key={k}>
@@ -155,6 +177,26 @@ export function AdminUserPage() {
             ✅ {t('admin.act.unban')}
           </button>
         )}
+        {target && !c.freeze && perms.includes('freeze') && (
+          <button
+            className={BTN}
+            disabled={freeze.isPending}
+            onClick={() => freeze.mutate(id)}
+            type="button"
+          >
+            🧊 {t('admin.act.freeze')}
+          </button>
+        )}
+        {target && c.freeze && perms.includes('unfreeze') && (
+          <button
+            className={BTN}
+            disabled={unfreeze.isPending}
+            onClick={() => unfreeze.mutate(id)}
+            type="button"
+          >
+            ✅ {t('admin.act.unfreeze')}
+          </button>
+        )}
         {target && !activeBan && perms.includes('ban') && (
           <button
             className={BTN_DANGER}
@@ -168,19 +210,46 @@ export function AdminUserPage() {
 
       <h2 className="section__title">{t('admin.card.labels')}</h2>
       <div className="mb-4 flex flex-wrap gap-2">
-        {LABELS.map((l) => {
-          const on = c.labels.includes(l);
-          return (
-            <button
-              className={on ? BTN_ACCENT : BTN}
-              key={l}
-              onClick={() => label.mutate({ id, label: l, on: !on })}
-              type="button"
-            >
-              {l}
-            </button>
-          );
-        })}
+        {LABELS.filter((l) => l !== 'trusted' || perms.includes('trust')).map(
+          (l) => {
+            const on = c.labels.includes(l);
+            return (
+              <button
+                className={on ? BTN_ACCENT : BTN}
+                key={l}
+                onClick={() => label.mutate({ id, label: l, on: !on })}
+                type="button"
+              >
+                {l}
+              </button>
+            );
+          },
+        )}
+      </div>
+
+      <h2 className="section__title">{t('admin.card.risk')}</h2>
+      <div className={`${CARD} mb-4`}>
+        <div className={ROW}>
+          <span className="text-hint">{t('admin.card.riskScore')}</span>
+          <span className="text-fg text-right">{c.security.score}</span>
+        </div>
+        {c.security.events.length === 0 && (
+          <p className="text-hint px-4 py-3 text-sm">
+            {t('admin.card.noSignals')}
+          </p>
+        )}
+        {c.security.events.map((e) => (
+          <div className={ROW} key={e.kind}>
+            <span className="text-hint">
+              {(SIGNAL_KINDS as readonly string[]).includes(e.kind)
+                ? t(tk(`admin.signal.${e.kind}`))
+                : e.kind}
+            </span>
+            <span className="text-fg text-right">
+              × {e.count} · {e.weight}
+            </span>
+          </div>
+        ))}
       </div>
 
       <h2 className="section__title">{t('admin.card.note')}</h2>
@@ -249,11 +318,21 @@ export function AdminUserPage() {
           </button>
         </div>
       )}
-      {(label.isError || unban.isError || act.isError || note.isError) && (
+      {(label.isError ||
+        unban.isError ||
+        freeze.isError ||
+        unfreeze.isError ||
+        act.isError ||
+        note.isError) && (
         <p className="mb-4 text-sm text-red-500">
           {t(
             adminErrorKey(
-              label.error ?? unban.error ?? act.error ?? note.error,
+              label.error ??
+                unban.error ??
+                freeze.error ??
+                unfreeze.error ??
+                act.error ??
+                note.error,
             ),
           )}
         </p>
