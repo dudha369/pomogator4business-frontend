@@ -8,6 +8,11 @@ export type UserCard = Schema<'AdminUserCardOut'>;
 export type AdminRow = Schema<'AdminRow'>;
 export type AuditRow = Schema<'AdminAuditOut'>;
 export type MaintenanceIn = Schema<'AdminMaintenanceIn'>;
+export type TestStatus = Schema<'AdminTestStatusOut'>;
+export type TestReset = Schema<'AdminTestResetOut'>;
+export type TestPlanIn = Schema<'AdminTestPlanIn'>;
+export type TestSimIn = Schema<'AdminTestSimIn'>;
+export type TestNotifyOut = Schema<'AdminTestNotifyOut'>;
 
 export type FeatureName = 'linkscan' | 'userbot' | 'mirrors' | 'ai' | 'games';
 export const FEATURE_NAMES: readonly FeatureName[] = [
