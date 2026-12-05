@@ -5,6 +5,11 @@ import type {
   AppStatus,
   AuditRow,
   MaintenanceIn,
+  TestNotifyOut,
+  TestPlanIn,
+  TestReset,
+  TestSimIn,
+  TestStatus,
   UserCard,
   UsersPage,
 } from '@/features/admin/types';
@@ -91,3 +96,18 @@ export const putFeature = (v: {
 export const putAdmin = (v: { id: number; role: 'admin' | 'support' }) =>
   apiPut(`${base}/admins/${v.id}`, { role: v.role, confirm: true });
 export const removeAdmin = (id: number) => apiDelete(`${base}/admins/${id}`);
+
+/** Режим тестирования (задача 37): действия только над собой, id цели в запросах нет. */
+export const fetchTest = () => apiGet<TestStatus>(`${base}/test`);
+export const putTestPlan = (v: TestPlanIn) =>
+  apiPut<TestStatus>(`${base}/test/plan`, v);
+export const deleteTestPlan = () => apiDelete<TestStatus>(`${base}/test/plan`);
+export const putTestSim = (v: TestSimIn) =>
+  apiPut<TestStatus>(`${base}/test/sim`, v);
+export const deleteTestSim = () => apiDelete<TestStatus>(`${base}/test/sim`);
+export const resetTestOnboarding = () =>
+  apiPost<TestStatus>(`${base}/test/onboarding`, { confirm: true });
+export const resetTestData = () =>
+  apiPost<TestReset>(`${base}/test/reset`, { confirm: true });
+export const sendTestSamples = () =>
+  apiPost<TestNotifyOut>(`${base}/test/notify`, {});

@@ -6,6 +6,7 @@ import {
   fetchAudit,
   fetchMe,
   fetchOverview,
+  fetchTest,
   fetchUser,
   fetchUsers,
   type UsersFilter,
@@ -60,6 +61,26 @@ export function useAdminAction<V, R = unknown>(fn: (v: V) => Promise<R>) {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.admin });
       void queryClient.invalidateQueries({ queryKey: queryKeys.appStatus });
+    },
+  });
+}
+
+export const useTestStatus = (enabled = true) =>
+  useQuery({
+    queryKey: [...queryKeys.admin, 'test'],
+    queryFn: fetchTest,
+    enabled,
+  });
+
+/** Действие режима тестирования: тариф и статусы меняются везде, поэтому перечитываем план. */
+export function useTestAction<V, R = unknown>(fn: (v: V) => Promise<R>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.admin });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.plan });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.home });
     },
   });
 }

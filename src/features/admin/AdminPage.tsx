@@ -5,6 +5,7 @@ import { FeaturesTab } from '@/features/admin/components/FeaturesTab';
 import { ModeTab } from '@/features/admin/components/ModeTab';
 import { OverviewTab } from '@/features/admin/components/OverviewTab';
 import { StaffTab } from '@/features/admin/components/StaffTab';
+import { TestTab } from '@/features/admin/components/TestTab';
 import { UsersTab } from '@/features/admin/components/UsersTab';
 import { BTN, BTN_ACCENT } from '@/features/admin/components/ui';
 import { useAdminMe } from '@/features/admin/hooks/useAdmin';
@@ -19,6 +20,7 @@ const TABS = [
   'features',
   'staff',
   'audit',
+  'test',
 ] as const;
 type Tab = (typeof TABS)[number];
 
@@ -26,6 +28,7 @@ type Tab = (typeof TABS)[number];
 const NEEDS: Partial<Record<Tab, string>> = {
   mode: 'maintenance',
   features: 'features',
+  test: 'test',
 };
 
 export function AdminPage() {
@@ -77,6 +80,7 @@ export function AdminPage() {
         <StaffTab canManage={permissions.includes('admins')} />
       )}
       {tab === 'audit' && <AuditTab />}
+      {tab === 'test' && <TestTab />}
     </div>
   );
 }
