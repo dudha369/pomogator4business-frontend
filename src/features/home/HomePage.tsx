@@ -88,6 +88,14 @@ export function HomePage() {
         <span className="text-accent text-sm">→</span>
       </Link>
 
+      <Link
+        className="border-line bg-card text-fg mb-4 flex items-center justify-between rounded-2xl border px-4 py-3 active:opacity-70"
+        to={ROUTES.plan}
+      >
+        <span>{t('billing.link')}</span>
+        <span className="text-accent text-sm">→</span>
+      </Link>
+
       <AdminLink />
 
       <HomeQuickToggles

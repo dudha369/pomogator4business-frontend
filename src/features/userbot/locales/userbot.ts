@@ -6,6 +6,8 @@ export const RU = {
   'userbot.intro':
     'Юзербот входит в ваш аккаунт как ещё одно устройство. Он нужен для архива групп и каналов, куда бизнес-бот не заглядывает.',
   'userbot.unavailable.not_configured': 'Юзербот на этом сервере не настроен.',
+  'userbot.unavailable.plan_locked':
+    'Юзербот недоступен на вашем тарифе. Он открывается с тарифа Max.',
   'userbot.unavailable.no_encryption':
     'Юзербот недоступен: на сервере не включено шифрование (DATA_MASTER_KEYS). Строку сессии нельзя хранить открытым текстом.',
   'userbot.consentTitle': 'Что нужно знать',
@@ -60,6 +62,8 @@ export const EN: Record<keyof typeof RU, string> = {
     'The userbot logs in to your account as one more device. It is used to archive groups and channels that the business bot cannot see.',
   'userbot.unavailable.not_configured':
     'The userbot is not set up on this server.',
+  'userbot.unavailable.plan_locked':
+    'The userbot is not available on your plan. It is included from the Max plan.',
   'userbot.unavailable.no_encryption':
     'The userbot is unavailable: encryption (DATA_MASTER_KEYS) is not enabled on the server. The session string cannot be stored as plain text.',
   'userbot.consentTitle': 'What to know',
@@ -114,6 +118,8 @@ export const UK: Record<keyof typeof RU, string> = {
     'Юзербот входить у ваш акаунт як ще один пристрій. Він потрібен для архіву груп і каналів, куди бізнес-бот не заглядає.',
   'userbot.unavailable.not_configured':
     'Юзербот на цьому сервері не налаштований.',
+  'userbot.unavailable.plan_locked':
+    'Юзербот недоступний на вашому тарифі. Він відкривається з тарифу Max.',
   'userbot.unavailable.no_encryption':
     'Юзербот недоступний: на сервері не ввімкнено шифрування (DATA_MASTER_KEYS). Рядок сесії не можна зберігати відкритим текстом.',
   'userbot.consentTitle': 'Що потрібно знати',
