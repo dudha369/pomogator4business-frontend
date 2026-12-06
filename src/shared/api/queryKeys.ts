@@ -19,6 +19,7 @@ export const queryKeys = {
   /** все запросы архива сразу: лента, настройки, правила */
   archiveAll: ['archive'] as const,
   plan: ['plan'] as const,
+  billing: ['billing'] as const,
   archivePrefs: ['archive', 'prefs'] as const,
   archiveRules: ['archive', 'rules'] as const,
   userbotDialogs: (query: string, kind: string | null) =>

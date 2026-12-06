@@ -84,6 +84,13 @@ export const router = createBrowserRouter([
               })),
           },
           {
+            path: 'plan',
+            lazy: () =>
+              import('@/features/billing/BillingPage').then((m) => ({
+                Component: m.BillingPage,
+              })),
+          },
+          {
             path: 'userbot',
             lazy: () =>
               import('@/features/userbot/UserbotPage').then((m) => ({

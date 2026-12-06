@@ -12,6 +12,7 @@ import * as linkscan from '@/features/linkscan/locales/linkscan';
 import * as ping from '@/features/ping/locales/ping';
 import * as settings from '@/features/settings/locales/settings';
 import * as userbot from '@/features/userbot/locales/userbot';
+import * as billing from '@/features/billing/locales/billing';
 
 // Явный реестр вместо import.meta.glob: типы ключей выводятся из RU-словарей,
 // а EN/UK каждого файла объявлены как Record<keyof typeof RU, string> —
@@ -30,6 +31,7 @@ const ru = {
   ...ping.RU,
   ...settings.RU,
   ...userbot.RU,
+  ...billing.RU,
 };
 
 export type TranslationKey = keyof typeof ru;
@@ -55,6 +57,7 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...ping.EN,
     ...settings.EN,
     ...userbot.EN,
+    ...billing.EN,
   },
   uk: {
     ...common.UK,
@@ -70,5 +73,6 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...ping.UK,
     ...settings.UK,
     ...userbot.UK,
+    ...billing.UK,
   },
 };
