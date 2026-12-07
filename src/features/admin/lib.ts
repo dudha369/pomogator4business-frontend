@@ -1,6 +1,12 @@
 import { ApiError } from '@/shared/api/ApiError';
 import type { TranslationKey } from '@/shared/i18n';
-import type { BanDuration } from '@/features/admin/types';
+import type {
+  BanDuration,
+  FeatureChange,
+  LimitChange,
+  Matrix,
+  MatrixRule,
+} from '@/features/admin/types';
 
 const SECONDS: Record<Exclude<BanDuration, 'perm'>, number> = {
   '1h': 3600,
@@ -48,3 +54,51 @@ export const formatDate = (seconds: number | null | undefined) =>
 
 /** Ключ перевода, собранный из данных (`admin.mode.${mode}`): набор значений закрыт схемой API. */
 export const tk = (key: string) => key as TranslationKey;
+
+// --- матрица тарифов (задача 30) --------------------------------------------------------------
+export type Cell = Pick<MatrixRule, 'enabled' | 'quota' | 'period'>;
+/** Функция без строки в `plan_features` доступна без ограничений. */
+export const DEFAULT_CELL: Cell = { enabled: true, quota: null, period: 'day' };
+const sameCell = (a: Cell, b: Cell) =>
+  a.enabled === b.enabled && a.quota === b.quota && a.period === b.period;
+export const cellKey = (plan: string, name: string) => `${plan}:${name}`;
+
+/**
+ * Черновик матрицы → список изменений для сервера. Ячейка, вернувшаяся к умолчанию, шлёт
+ * `clear` (строка удаляется), а не «включено без квоты»; нетронутое не отправляется.
+ */
+export function matrixChanges(
+  matrix: Matrix,
+  server: ReadonlyMap<string, Cell>,
+  cells: ReadonlyMap<string, Cell>,
+  limits: ReadonlyMap<string, number | null>,
+  resets: ReadonlySet<string>,
+): { features: FeatureChange[]; limits: LimitChange[] } {
+  const features: FeatureChange[] = [];
+  for (const f of matrix.features) {
+    for (const plan of matrix.plans) {
+      const k = cellKey(plan, f.name);
+      const was = server.get(k) ?? DEFAULT_CELL;
+      const now = cells.get(k) ?? DEFAULT_CELL;
+      if (sameCell(was, now)) continue;
+      features.push(
+        sameCell(now, DEFAULT_CELL)
+          ? { plan, feature: f.name, clear: true }
+          : { plan, feature: f.name, ...now },
+      );
+    }
+  }
+  const changed: LimitChange[] = [];
+  for (const l of matrix.limits) {
+    const k = cellKey(l.plan, l.metric);
+    if (resets.has(k))
+      changed.push({ plan: l.plan, metric: l.metric, clear: true });
+    else if ((limits.get(k) ?? null) !== l.value)
+      changed.push({
+        plan: l.plan,
+        metric: l.metric,
+        value: limits.get(k) ?? null,
+      });
+  }
+  return { features, limits: changed };
+}

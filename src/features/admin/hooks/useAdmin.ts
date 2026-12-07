@@ -4,6 +4,14 @@ import {
   fetchAdmins,
   fetchAppStatus,
   fetchAudit,
+  fetchCommands,
+  fetchHealth,
+  fetchMatrix,
+  fetchPayments,
+  fetchPaymentsSummary,
+  fetchPromo,
+  fetchReferrals,
+  fetchStats,
   fetchMe,
   fetchOverview,
   fetchTest,
@@ -84,3 +92,51 @@ export function useTestAction<V, R = unknown>(fn: (v: V) => Promise<R>) {
     },
   });
 }
+
+// --- задача 30 -------------------------------------------------------------------------------
+export const useMatrix = () =>
+  useQuery({
+    queryKey: [...queryKeys.admin, 'matrix'],
+    queryFn: fetchMatrix,
+  });
+
+export const useCommands = () =>
+  useQuery({
+    queryKey: [...queryKeys.admin, 'commands'],
+    queryFn: fetchCommands,
+  });
+
+export const usePayments = (offset: number, status: string) =>
+  useQuery({
+    queryKey: [...queryKeys.admin, 'payments', offset, status],
+    queryFn: () => fetchPayments(offset, status),
+  });
+
+export const usePaymentsSummary = () =>
+  useQuery({
+    queryKey: [...queryKeys.admin, 'payments-summary'],
+    queryFn: fetchPaymentsSummary,
+  });
+
+export const usePromo = () =>
+  useQuery({ queryKey: [...queryKeys.admin, 'promo'], queryFn: fetchPromo });
+
+export const useReferrals = () =>
+  useQuery({
+    queryKey: [...queryKeys.admin, 'referrals'],
+    queryFn: fetchReferrals,
+  });
+
+export const useStats = (days: number) =>
+  useQuery({
+    queryKey: [...queryKeys.admin, 'stats', days],
+    queryFn: () => fetchStats(days),
+    staleTime: 60_000,
+  });
+
+export const useHealth = () =>
+  useQuery({
+    queryKey: [...queryKeys.admin, 'health'],
+    queryFn: fetchHealth,
+    refetchInterval: 30_000,
+  });

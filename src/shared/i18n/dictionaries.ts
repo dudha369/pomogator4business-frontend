@@ -2,6 +2,7 @@ import type { LocaleCode } from '@/shared/i18n/types';
 import * as common from '@/shared/i18n/common';
 import * as errors from '@/shared/i18n/errors';
 import * as admin from '@/features/admin/locales/admin';
+import * as adminOps from '@/features/admin/locales/adminOps';
 import * as account from '@/features/account/locales/account';
 import * as alerts from '@/features/alerts/locales/alerts';
 import * as archive from '@/features/archive/locales/archive';
@@ -22,6 +23,7 @@ const ru = {
   ...errors.RU,
   ...account.RU,
   ...admin.RU,
+  ...adminOps.RU,
   ...alerts.RU,
   ...archive.RU,
   ...chats.RU,
@@ -48,6 +50,7 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...errors.EN,
     ...account.EN,
     ...admin.EN,
+    ...adminOps.EN,
     ...alerts.EN,
     ...archive.EN,
     ...chats.EN,
@@ -64,6 +67,7 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...errors.UK,
     ...account.UK,
     ...admin.UK,
+    ...adminOps.UK,
     ...alerts.UK,
     ...archive.UK,
     ...chats.UK,

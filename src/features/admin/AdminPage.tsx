@@ -1,5 +1,11 @@
 import { useSearchParams } from 'react-router-dom';
 
+import { CommandsTab } from '@/features/admin/components/CommandsTab';
+import { HealthTab } from '@/features/admin/components/HealthTab';
+import { PaymentsTab } from '@/features/admin/components/PaymentsTab';
+import { PlansTab } from '@/features/admin/components/PlansTab';
+import { PromoTab } from '@/features/admin/components/PromoTab';
+import { StatsTab } from '@/features/admin/components/StatsTab';
 import { AuditTab } from '@/features/admin/components/AuditTab';
 import { FeaturesTab } from '@/features/admin/components/FeaturesTab';
 import { ModeTab } from '@/features/admin/components/ModeTab';
@@ -18,6 +24,12 @@ const TABS = [
   'users',
   'mode',
   'features',
+  'stats',
+  'health',
+  'plans',
+  'payments',
+  'promo',
+  'commands',
   'staff',
   'audit',
   'test',
@@ -76,6 +88,20 @@ export function AdminPage() {
       {tab === 'users' && <UsersTab />}
       {tab === 'mode' && <ModeTab />}
       {tab === 'features' && <FeaturesTab />}
+      {tab === 'stats' && <StatsTab />}
+      {tab === 'health' && (
+        <HealthTab canTools={permissions.includes('maintenance')} />
+      )}
+      {tab === 'plans' && (
+        <PlansTab canEdit={permissions.includes('plans_edit')} />
+      )}
+      {tab === 'payments' && (
+        <PaymentsTab canRefund={permissions.includes('refund')} />
+      )}
+      {tab === 'promo' && <PromoTab canEdit={permissions.includes('promo')} />}
+      {tab === 'commands' && (
+        <CommandsTab canEdit={permissions.includes('commands_edit')} />
+      )}
       {tab === 'staff' && (
         <StaffTab canManage={permissions.includes('admins')} />
       )}

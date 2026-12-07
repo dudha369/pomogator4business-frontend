@@ -4,6 +4,18 @@ import type {
   AdminRow,
   AppStatus,
   AuditRow,
+  CommandIn,
+  CommandRow,
+  HealthOut,
+  Matrix,
+  MatrixIn,
+  MatrixSaveOut,
+  PaymentRow,
+  PaymentsSummary,
+  PromoIn,
+  PromoRow,
+  ReferrerRow,
+  StatsOut,
   MaintenanceIn,
   TestNotifyOut,
   TestPlanIn,
@@ -111,3 +123,51 @@ export const resetTestData = () =>
   apiPost<TestReset>(`${base}/test/reset`, { confirm: true });
 export const sendTestSamples = () =>
   apiPost<TestNotifyOut>(`${base}/test/notify`, {});
+
+// --- задача 30 -------------------------------------------------------------------------------
+export const fetchMatrix = () => apiGet<Matrix>(`${base}/plans/matrix`);
+export const saveMatrix = (body: MatrixIn) =>
+  apiPut<MatrixSaveOut>(`${base}/plans/matrix`, body);
+export const fetchCommands = () => apiGet<CommandRow[]>(`${base}/commands`);
+export const putCommand = (v: { module: string; body: CommandIn }) =>
+  apiPut(`${base}/commands/${v.module}`, v.body);
+export const fetchPayments = (offset: number, status: string) => {
+  const params = new URLSearchParams({ offset: String(offset) });
+  if (status) params.set('status', status);
+  return apiGet<PaymentRow[]>(`${base}/payments?${params}`);
+};
+export const findPayment = (chargeId: string) =>
+  apiGet<PaymentRow[]>(
+    `${base}/payments?charge_id=${encodeURIComponent(chargeId)}`,
+  );
+export const fetchPaymentsSummary = () =>
+  apiGet<PaymentsSummary>(`${base}/payments/summary`);
+export const refundPayment = (id: number) =>
+  apiPost<{ result: string }>(`${base}/payments/${id}/refund`, {
+    confirm: true,
+  });
+export const fetchPromo = () => apiGet<PromoRow[]>(`${base}/promo`);
+export const createPromo = (body: PromoIn) => apiPost(`${base}/promo`, body);
+export const disablePromo = (code: string) =>
+  apiDelete(`${base}/promo/${encodeURIComponent(code)}`);
+export const fetchReferrals = () => apiGet<ReferrerRow[]>(`${base}/referrals`);
+export const cancelReferrals = (id: number) =>
+  apiPost(`${base}/referrals/${id}/cancel`, { confirm: true });
+export const fetchStats = (days: number) =>
+  apiGet<StatsOut>(`${base}/stats?days=${days}`);
+export const fetchHealth = () => apiGet<HealthOut>(`${base}/health`);
+export const runTool = (name: string) =>
+  apiPost<{ ok: boolean; detail: number | null }>(`${base}/tools/${name}`, {
+    confirm: true,
+  });
+export const grantPlan = (v: {
+  id: number;
+  plan: 'pro' | 'max';
+  days: number;
+}) =>
+  apiPost(`${base}/users/${v.id}/plan/grant`, {
+    plan: v.plan,
+    days: v.days,
+  });
+export const revokePlan = (id: number) =>
+  apiPost(`${base}/users/${id}/plan/revoke`, { confirm: true });
