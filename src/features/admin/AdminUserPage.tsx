@@ -13,6 +13,7 @@ import {
 } from '@/features/admin/api';
 import { AuditList } from '@/features/admin/components/AuditList';
 import { ConfirmSheet } from '@/features/admin/components/ConfirmSheet';
+import { UserPlanBlock } from '@/features/admin/components/UserPlanBlock';
 import {
   BTN,
   BTN_ACCENT,
@@ -282,6 +283,11 @@ export function AdminUserPage() {
         <span className="text-hint ml-2 text-sm">{t('admin.act.done')}</span>
       )}
 
+      <UserPlanBlock
+        canGrant={perms.includes('refund')}
+        canRevoke={perms.includes('plans_edit')}
+        userId={id}
+      />
       {perms.includes('connections') && (
         <div className="mb-4 flex flex-wrap gap-2">
           {c.connections.userbot && (
