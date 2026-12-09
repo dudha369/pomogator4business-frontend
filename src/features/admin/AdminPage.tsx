@@ -13,6 +13,7 @@ import { OverviewTab } from '@/features/admin/components/OverviewTab';
 import { StaffTab } from '@/features/admin/components/StaffTab';
 import { TestTab } from '@/features/admin/components/TestTab';
 import { UsersTab } from '@/features/admin/components/UsersTab';
+import { BroadcastsTab } from '@/features/broadcast/BroadcastsTab';
 import { BTN, BTN_ACCENT } from '@/features/admin/components/ui';
 import { useAdminMe } from '@/features/admin/hooks/useAdmin';
 import { tk } from '@/features/admin/lib';
@@ -30,6 +31,7 @@ const TABS = [
   'payments',
   'promo',
   'commands',
+  'broadcasts',
   'staff',
   'audit',
   'test',
@@ -104,6 +106,9 @@ export function AdminPage() {
       )}
       {tab === 'staff' && (
         <StaffTab canManage={permissions.includes('admins')} />
+      )}
+      {tab === 'broadcasts' && (
+        <BroadcastsTab canEdit={permissions.includes('broadcast')} />
       )}
       {tab === 'audit' && <AuditTab />}
       {tab === 'test' && <TestTab />}
