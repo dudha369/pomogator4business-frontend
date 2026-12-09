@@ -3,6 +3,7 @@ import * as common from '@/shared/i18n/common';
 import * as errors from '@/shared/i18n/errors';
 import * as admin from '@/features/admin/locales/admin';
 import * as adminOps from '@/features/admin/locales/adminOps';
+import * as broadcast from '@/features/broadcast/locales/broadcast';
 import * as account from '@/features/account/locales/account';
 import * as alerts from '@/features/alerts/locales/alerts';
 import * as archive from '@/features/archive/locales/archive';
@@ -24,6 +25,7 @@ const ru = {
   ...account.RU,
   ...admin.RU,
   ...adminOps.RU,
+  ...broadcast.RU,
   ...alerts.RU,
   ...archive.RU,
   ...chats.RU,
@@ -51,6 +53,7 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...account.EN,
     ...admin.EN,
     ...adminOps.EN,
+    ...broadcast.EN,
     ...alerts.EN,
     ...archive.EN,
     ...chats.EN,
@@ -68,6 +71,7 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...account.UK,
     ...admin.UK,
     ...adminOps.UK,
+    ...broadcast.UK,
     ...alerts.UK,
     ...archive.UK,
     ...chats.UK,
