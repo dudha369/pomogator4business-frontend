@@ -23,6 +23,7 @@ export type ArchiveKind =
   | 'dice'
   | 'gift'
   | 'unique_gift'
+  | 'gift_upgrade'
   | 'story'
   | 'checklist'
   | 'paid_media'
@@ -30,7 +31,13 @@ export type ArchiveKind =
   | 'other';
 
 type ArchiveEditKind =
-  'text' | 'caption' | 'caption_removed' | 'media' | 'media_caption';
+  | 'text'
+  | 'caption'
+  | 'caption_removed'
+  | 'media'
+  | 'media_caption'
+  | 'gift_converted'
+  | 'gift_changed';
 
 /** Форматирование текста (offset/length — в UTF-16, как в Telegram и в JS). */
 export interface ArchiveEntity {

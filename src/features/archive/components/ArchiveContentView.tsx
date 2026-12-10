@@ -21,6 +21,8 @@ const FILE_KINDS = new Set<string>([
   'document',
 ]);
 
+const GIFT_KINDS = new Set<string>(['gift', 'unique_gift', 'gift_upgrade']);
+
 /** Содержимое записи: для старых записей (до снимков) собираем из плоских полей. */
 export function contentOf(
   entry: ArchiveEntry,
@@ -133,6 +135,7 @@ function PayloadBlock({ content }: { content: ArchiveContent }) {
         </div>
       );
     case 'gift':
+    case 'gift_upgrade':
     case 'unique_gift': {
       const gift = p.gift ?? {};
       const title =
@@ -145,7 +148,11 @@ function PayloadBlock({ content }: { content: ArchiveContent }) {
         <div className="space-y-1 text-sm">
           <p className="font-medium">{label}</p>
           {title && <p>{title}</p>}
-          {p.text && <p className="whitespace-pre-wrap">{p.text}</p>}
+          {p.text && (
+            <p className="whitespace-pre-wrap">
+              <EntityText entities={p.entities} text={p.text} />
+            </p>
+          )}
         </div>
       );
     }
@@ -181,7 +188,7 @@ export function ArchiveContentView({
 }: Props) {
   const { t } = useLocale();
   const isFile = FILE_KINDS.has(content.kind);
-  const isGift = content.kind === 'gift' || content.kind === 'unique_gift';
+  const isGift = GIFT_KINDS.has(content.kind);
   const captionFirst = content.show_caption_above;
 
   const text = content.text ? (
