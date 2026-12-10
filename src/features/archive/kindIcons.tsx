@@ -48,6 +48,7 @@ const KIND_ICONS: Record<ArchiveKind, LucideIcon> = {
   dice: Dices,
   gift: Gift,
   unique_gift: Gift,
+  gift_upgrade: Gift,
   story: BookOpen,
   checklist: ListChecks,
   paid_media: Star,
