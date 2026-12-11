@@ -98,6 +98,16 @@ export const RU = {
   'errors.no_telegram.reason': 'Приложение работает только внутри Telegram',
   'errors.no_telegram.todo1': 'Откройте бота в Telegram',
   'errors.no_telegram.todo2': 'Запустите приложение из бота',
+  'errors.consent.title': 'Примите условия',
+  'errors.consent.reason':
+    'Без согласия с условиями использования и политикой конфиденциальности сервис не работает',
+  'errors.consent.todo1': 'Откройте документы по ссылкам ниже',
+  'errors.consent.todo2': 'Нажмите «Принимаю», чтобы продолжить',
+  'errors.consent.accept': 'Принимаю',
+  'errors.consent.terms': 'Условия использования',
+  'errors.consent.privacy': 'Политика конфиденциальности',
+  'errors.consent.failed':
+    'Не получилось сохранить согласие, попробуйте ещё раз',
 };
 
 export const EN: Record<keyof typeof RU, string> = {
@@ -204,6 +214,15 @@ export const EN: Record<keyof typeof RU, string> = {
   'errors.no_telegram.reason': 'The app only works inside Telegram',
   'errors.no_telegram.todo1': 'Open the bot in Telegram',
   'errors.no_telegram.todo2': 'Launch the app from the bot',
+  'errors.consent.title': 'Accept the terms',
+  'errors.consent.reason':
+    'The service does not work without consent to the Terms of Use and the Privacy Policy',
+  'errors.consent.todo1': 'Open the documents with the links below',
+  'errors.consent.todo2': 'Tap “Accept” to continue',
+  'errors.consent.accept': 'Accept',
+  'errors.consent.terms': 'Terms of Use',
+  'errors.consent.privacy': 'Privacy Policy',
+  'errors.consent.failed': 'Could not save your consent, please try again',
 };
 
 export const UK: Record<keyof typeof RU, string> = {
@@ -304,4 +323,13 @@ export const UK: Record<keyof typeof RU, string> = {
   'errors.no_telegram.reason': 'Застосунок працює лише всередині Telegram',
   'errors.no_telegram.todo1': 'Відкрийте бота в Telegram',
   'errors.no_telegram.todo2': 'Запустіть застосунок із бота',
+  'errors.consent.title': 'Прийміть умови',
+  'errors.consent.reason':
+    'Без згоди з умовами використання та політикою конфіденційності сервіс не працює',
+  'errors.consent.todo1': 'Відкрийте документи за посиланнями нижче',
+  'errors.consent.todo2': 'Натисніть «Приймаю», щоб продовжити',
+  'errors.consent.accept': 'Приймаю',
+  'errors.consent.terms': 'Умови використання',
+  'errors.consent.privacy': 'Політика конфіденційності',
+  'errors.consent.failed': 'Не вдалося зберегти згоду, спробуйте ще раз',
 };

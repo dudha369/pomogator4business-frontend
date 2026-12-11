@@ -75,6 +75,10 @@ export const RU = {
   'broadcast.seg.outcome.clicked': 'нажали кнопку',
   'broadcast.seg.outcome.not_clicked': 'не нажали',
   'broadcast.seg.sampleAll': 'Доля: все подходящие',
+  'broadcast.seg.promo':
+    'Рекламная рассылка (не придёт отказавшимся и тем, кто не принял условия)',
+  'broadcast.seg.promoExcluded':
+    'Реклама: отказались {opted_out}, без согласия с условиями {no_consent}',
   'broadcast.seg.sample': 'Доля: {n}%',
   'broadcast.seg.include': 'Добавлено поштучно: {n}',
   'broadcast.seg.exclude': 'Исключено: {n}',
@@ -260,6 +264,10 @@ export const EN: Record<keyof typeof RU, string> = {
   'broadcast.seg.outcome.clicked': 'clicked a button',
   'broadcast.seg.outcome.not_clicked': 'did not click',
   'broadcast.seg.sampleAll': 'Share: all matching',
+  'broadcast.seg.promo':
+    'Promotional (skips those who opted out or have not accepted the terms)',
+  'broadcast.seg.promoExcluded':
+    'Promotional: opted out {opted_out}, no consent to the terms {no_consent}',
   'broadcast.seg.sample': 'Share: {n}%',
   'broadcast.seg.include': 'Added individually: {n}',
   'broadcast.seg.exclude': 'Excluded: {n}',
@@ -448,6 +456,10 @@ export const UK: Record<keyof typeof RU, string> = {
   'broadcast.seg.outcome.clicked': 'натиснули кнопку',
   'broadcast.seg.outcome.not_clicked': 'не натиснули',
   'broadcast.seg.sampleAll': 'Частка: усі підхожі',
+  'broadcast.seg.promo':
+    'Рекламна розсилка (не надійде тим, хто відмовився або не прийняв умови)',
+  'broadcast.seg.promoExcluded':
+    'Реклама: відмовилися {opted_out}, без згоди з умовами {no_consent}',
   'broadcast.seg.sample': 'Частка: {n}%',
   'broadcast.seg.include': 'Додано поштучно: {n}',
   'broadcast.seg.exclude': 'Виключено: {n}',

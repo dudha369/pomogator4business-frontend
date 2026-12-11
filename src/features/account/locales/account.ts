@@ -13,6 +13,10 @@ export const RU = {
     'При выключении статус снимается полностью. Вернуть точно тот же статус, что стоял до включения, невозможно — Telegram не даёт боту узнать, что там было.',
   'account.emojiSection': 'Часы в эмодзи-статусе',
   'account.emojiEnabled': 'Включены',
+  'account.promoSection': 'Рассылки',
+  'account.promoEnabled': 'Рекламные рассылки',
+  'account.promoHint':
+    'Служебные сообщения (о работе бота, условиях и оплате) приходят всегда.',
   'account.clockStyle': 'Вид часов',
   'account.emojiHint':
     'Разрешите боту обновлять ваш эмодзи-статус текущим временем каждую минуту.',
@@ -56,6 +60,10 @@ export const EN: Record<keyof typeof RU, string> = {
     "Turning this off clears the status entirely. Restoring exactly what was there before isn't possible — Telegram doesn't let a bot read a user's current status.",
   'account.emojiSection': 'Emoji-status clock',
   'account.emojiEnabled': 'Enabled',
+  'account.promoSection': 'Messages',
+  'account.promoEnabled': 'Promotional messages',
+  'account.promoHint':
+    'Service messages (about the bot, the terms and payments) always arrive.',
   'account.clockStyle': 'Clock style',
   'account.emojiHint':
     'Let the bot update your emoji status with the current time every minute.',
@@ -100,6 +108,10 @@ export const UK: Record<keyof typeof RU, string> = {
     'При вимкненні статус знімається повністю. Повернути точно той самий статус, що був до увімкнення, неможливо — Telegram не дає боту дізнатися, що там було.',
   'account.emojiSection': 'Годинник в emoji-статусі',
   'account.emojiEnabled': 'Увімкнено',
+  'account.promoSection': 'Розсилки',
+  'account.promoEnabled': 'Рекламні розсилки',
+  'account.promoHint':
+    'Службові повідомлення (про роботу бота, умови та оплату) надходять завжди.',
   'account.clockStyle': 'Вигляд годинника',
   'account.emojiHint':
     'Дозвольте боту оновлювати ваш emoji-статус поточним часом щохвилини.',

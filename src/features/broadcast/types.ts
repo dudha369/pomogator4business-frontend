@@ -82,6 +82,8 @@ export interface SegmentSpec {
   sample_percent: number | null;
   include: number[];
   exclude: number[];
+  /** Рекламная: без отказавшихся от рекламы и без принявших условия. */
+  promo: boolean;
 }
 
 export interface Draft {

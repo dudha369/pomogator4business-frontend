@@ -4,6 +4,7 @@ import {
   Ban,
   Check,
   Copy,
+  FileCheck,
   Gauge,
   Hourglass,
   KeyRound,
@@ -25,10 +26,11 @@ import { copyText } from '@/shared/lib/copyText';
 import { withOpacity } from '@/shared/lib/colors';
 import type { ErrorKind } from '@/shared/lib/errorCatalog';
 import { ROUTES } from '@/shared/constants/routes';
+import { ConsentActions } from '@/shared/ui/loading/ConsentActions';
 import { Sticker } from '@/shared/ui/Sticker';
 import type { StickerName } from '@/shared/ui/stickers';
 
-type Action = 'retry' | 'reload' | 'home' | 'bot' | 'none';
+type Action = 'retry' | 'reload' | 'home' | 'bot' | 'consent' | 'none';
 
 /** Стикеры — только из реестра бэкенда; остальным видам пока иконка. */
 const VIEW: Record<
@@ -44,6 +46,7 @@ const VIEW: Record<
   not_allowed: { Icon: Lock, sticker: 'error_forbidden', action: 'bot' },
   banned: { Icon: Ban, sticker: 'error_forbidden', action: 'none' },
   frozen: { Icon: Snowflake, sticker: 'error_forbidden', action: 'retry' },
+  consent: { Icon: FileCheck, action: 'consent' },
   feature_disabled: {
     Icon: PowerOff,
     sticker: 'error_forbidden',
@@ -221,6 +224,7 @@ export function ErrorContent({ kind, info, onRetry, compact }: Props) {
           {t('buttons.home')}
         </button>
       )}
+      {action === 'consent' && <ConsentActions />}
       {action === 'bot' && BOT_URL && (
         <a href={BOT_URL} {...button}>
           {t('buttons.open_bot')}

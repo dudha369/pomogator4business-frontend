@@ -14,6 +14,7 @@ export type ErrorKind =
   | 'not_allowed'
   | 'banned'
   | 'frozen'
+  | 'consent'
   | 'feature_disabled'
   | 'limit_reached'
   | 'not_found'
@@ -32,6 +33,7 @@ export const ERROR_KINDS = Object.keys({
   not_allowed: true,
   banned: true,
   frozen: true,
+  consent: true,
   feature_disabled: true,
   limit_reached: true,
   not_found: true,
@@ -51,6 +53,7 @@ export const ERROR_KIND_BY_CODE: Record<ApiErrorCode, ErrorKind | null> = {
   not_allowed: 'not_allowed',
   banned: 'banned',
   frozen: 'frozen',
+  terms_required: 'consent',
   feature_disabled: 'feature_disabled',
   limit_reached: 'limit_reached',
   rate_limited: 'rate_limited',
@@ -86,6 +89,7 @@ export const GLOBAL_BLOCK_CODES: ReadonlySet<ApiErrorCode> = new Set([
   'session_expired',
   'not_allowed',
   'banned',
+  'terms_required',
 ]);
 
 export function isApiErrorCode(value: unknown): value is ApiErrorCode {
