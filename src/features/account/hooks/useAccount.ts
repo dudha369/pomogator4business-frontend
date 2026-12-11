@@ -5,6 +5,7 @@ import {
   syncTimezoneName,
   toggleEmojiStatus,
   updateEmojiStatusStyle,
+  updatePromoOptOut,
   updateTimezone,
 } from '@/features/account/api';
 import type { AccountResponse } from '@/features/account/types';
@@ -94,5 +95,18 @@ export function useSyncTimezoneName() {
         timezone_offset_minutes: res.offset_minutes,
         timezone: res.timezone,
       })),
+  });
+}
+
+/** Рекламные рассылки: `true` — получать. Оптимистично, откат при ошибке. */
+export function useTogglePromo() {
+  const { patch } = useAccountCache();
+  const set = (enabled: boolean) =>
+    patch((a) => ({ ...a, promo_opt_out: !enabled }));
+  return useMutation({
+    mutationFn: async (enabled: boolean) =>
+      !(await updatePromoOptOut(!enabled)).opt_out,
+    onMutate: set,
+    onError: (_error, enabled) => set(!enabled),
   });
 }

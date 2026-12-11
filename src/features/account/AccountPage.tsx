@@ -12,6 +12,7 @@ import {
   useChangeTimezone,
   useSyncTimezoneName,
   useToggleEmojiStatus,
+  useTogglePromo,
 } from '@/features/account/hooks/useAccount';
 import {
   autoApplyTimezone,
@@ -40,6 +41,7 @@ export function AccountPage() {
     return () => clearTimeout(timer);
   }, [refetch]);
   const toggleEmojiStatus = useToggleEmojiStatus();
+  const togglePromo = useTogglePromo();
   const changeClockStyle = useChangeClockStyle();
   const changeTimezone = useChangeTimezone();
   const syncTimezone = useSyncTimezoneName();
@@ -216,6 +218,17 @@ export function AccountPage() {
             )}
           </>
         )}
+      </Section>
+
+      <Section title={t('account.promoSection')}>
+        <div className="info-row">
+          <span className="info-row__label">{t('account.promoEnabled')}</span>
+          <Switch
+            checked={!account.promo_opt_out}
+            onChange={togglePromo.mutate}
+          />
+        </div>
+        <p className="section__hint">{t('account.promoHint')}</p>
       </Section>
     </div>
   );

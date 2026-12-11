@@ -227,6 +227,15 @@ export function SegmentForm({ segment, onChange, ensureSaved }: Props) {
         </div>
       )}
 
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={segment.promo}
+          onChange={(e) => onChange({ ...segment, promo: e.target.checked })}
+        />
+        {t('broadcast.seg.promo')}
+      </label>
+
       <select
         className={INPUT}
         value={segment.sample_percent ?? ''}
@@ -342,6 +351,14 @@ export function SegmentForm({ segment, onChange, ensureSaved }: Props) {
               sampled: info.sampled_out,
             })}
           </p>
+          {segment.promo && (
+            <p className="text-hint">
+              {t('broadcast.seg.promoExcluded', {
+                opted_out: info.auto_excluded.opted_out ?? 0,
+                no_consent: info.auto_excluded.no_consent ?? 0,
+              })}
+            </p>
+          )}
           <button
             type="button"
             className={`${BTN} mt-2`}

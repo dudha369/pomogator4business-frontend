@@ -31,6 +31,7 @@ const emptySegment = (): SegmentSpec => ({
   sample_percent: null,
   include: [],
   exclude: [],
+  promo: false,
 });
 
 export function emptyDraft(format: BroadcastFormat): Draft {

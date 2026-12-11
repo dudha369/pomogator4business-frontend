@@ -22,3 +22,7 @@ export const toggleEmojiStatus = (enabled: boolean) =>
   apiPost<Schema<'EmojiStatusToggle'>>('/api/settings/emoji-status', {
     enabled,
   });
+
+/** Отказ от рекламных рассылок (служебные сообщения приходят всё равно). */
+export const updatePromoOptOut = (optOut: boolean) =>
+  apiPost<Schema<'PromoOptOut'>>('/api/account/promo', { opt_out: optOut });
