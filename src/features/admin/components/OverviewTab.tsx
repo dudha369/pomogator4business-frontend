@@ -28,7 +28,9 @@ export function OverviewTab({ canAmnesty }: { canAmnesty: boolean }) {
   }
   const o = overview.data;
   const m = o.maintenance;
-  const off = o.features.filter((f) => f.mode !== 'on').map((f) => f.name);
+  const off = o.features
+    .filter((f) => f.mode !== 'on')
+    .map((f) => t(tk(`admin.feat.${f.name}`)));
   const rows: [string, string | number][] = [
     [t('admin.ov.users'), o.users],
     [t('admin.ov.new24h'), o.new_24h],
