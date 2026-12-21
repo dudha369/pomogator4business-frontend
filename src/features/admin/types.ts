@@ -14,13 +14,36 @@ export type TestPlanIn = Schema<'AdminTestPlanIn'>;
 export type TestSimIn = Schema<'AdminTestSimIn'>;
 export type TestNotifyOut = Schema<'AdminTestNotifyOut'>;
 
-export type FeatureName = 'linkscan' | 'userbot' | 'mirrors' | 'ai' | 'games';
+export type FeatureName =
+  | 'linkscan'
+  | 'userbot'
+  | 'mirrors'
+  | 'ai'
+  | 'games'
+  | 'emoji_clock'
+  | 'broadcast'
+  | 'scamcheck'
+  | 'autoresponder'
+  | 'reminders'
+  | 'scheduled'
+  | 'stt'
+  | 'story'
+  | 'gift_notices';
 export const FEATURE_NAMES: readonly FeatureName[] = [
   'linkscan',
   'userbot',
   'mirrors',
   'ai',
   'games',
+  'emoji_clock',
+  'broadcast',
+  'scamcheck',
+  'autoresponder',
+  'reminders',
+  'scheduled',
+  'stt',
+  'story',
+  'gift_notices',
 ];
 
 export type BanDuration = '1h' | '1d' | '7d' | 'perm';
