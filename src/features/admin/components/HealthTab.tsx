@@ -4,7 +4,7 @@ import { runTool } from '@/features/admin/api';
 import { ConfirmSheet } from '@/features/admin/components/ConfirmSheet';
 import { BTN, CARD, ROW } from '@/features/admin/components/ui';
 import { useAdminAction, useHealth } from '@/features/admin/hooks/useAdmin';
-import { formatDate, tk } from '@/features/admin/lib';
+import { formatDate, splitHealthChecks, tk } from '@/features/admin/lib';
 import { useLocale } from '@/shared/i18n';
 
 const HEAVY = new Set(['retention', 'backfill']);
@@ -21,6 +21,8 @@ export function HealthTab({ canTools }: { canTools: boolean }) {
   const [done, setDone] = useState<string | null>(null);
   const h = query.data;
   if (!h) return <div className="page__status">{t('admin.loading')}</div>;
+
+  const { system, features } = splitHealthChecks(h.checks);
 
   function run(name: string) {
     tool.mutate(name, {
@@ -61,9 +63,22 @@ export function HealthTab({ canTools }: { canTools: boolean }) {
           </b>
         </div>
       </div>
+      <h2 className="text-fg font-semibold">
+        {t('adminOps.health.functions')}
+      </h2>
+      <div className={CARD}>
+        {features.map((f) => (
+          <div className={ROW} key={f.name}>
+            <span>{t(tk(`admin.feat.${f.name}`))}</span>
+            <b className={f.state === 'error' ? 'text-destructive' : undefined}>
+              {t(tk(`adminOps.fnState.${f.state}`))}
+            </b>
+          </div>
+        ))}
+      </div>
       <h2 className="text-fg font-semibold">{t('adminOps.health.checks')}</h2>
       <div className={CARD}>
-        {h.checks.map((c) => (
+        {system.map((c) => (
           <div className={ROW} key={String(c.name)}>
             <span>{String(c.name)}</span>
             <b>{String(c.status)}</b>

@@ -102,3 +102,24 @@ export function matrixChanges(
   }
   return { features, limits: changed };
 }
+
+const FEATURE_PREFIX = 'feature:';
+
+/** Отчёт здоровья: системные проверки отдельно от статусов переключаемых функций. */
+export function splitHealthChecks(checks: readonly Record<string, unknown>[]) {
+  const system: Record<string, unknown>[] = [];
+  const features: { name: string; state: string }[] = [];
+  for (const check of checks) {
+    const name = String(check.name);
+    if (!name.startsWith(FEATURE_PREFIX)) {
+      system.push(check);
+      continue;
+    }
+    const info = check.info as { state?: string } | undefined;
+    features.push({
+      name: name.slice(FEATURE_PREFIX.length),
+      state: info?.state ?? 'no_data',
+    });
+  }
+  return { system, features };
+}
