@@ -4,6 +4,7 @@ import {
   adminErrorKey,
   parseLocalDateTime,
   untilFor,
+  splitHealthChecks,
 } from '@/features/admin/lib';
 import { ApiError } from '@/shared/api/ApiError';
 
@@ -36,5 +37,20 @@ describe('adminErrorKey', () => {
     expect(adminErrorKey(err('rate_limited'))).toBe('admin.err.rateLimited');
     expect(adminErrorKey(err('bad_request'))).toBe('admin.err.badRequest');
     expect(adminErrorKey(new Error('x'))).toBe('admin.err.generic');
+  });
+});
+
+describe('splitHealthChecks', () => {
+  it('separates feature states from system checks', () => {
+    const { system, features } = splitHealthChecks([
+      { name: 'db', status: 'ok' },
+      { name: 'feature:linkscan', status: 'warn', info: { state: 'error' } },
+      { name: 'feature:ai', status: 'info' },
+    ]);
+    expect(system).toEqual([{ name: 'db', status: 'ok' }]);
+    expect(features).toEqual([
+      { name: 'linkscan', state: 'error' },
+      { name: 'ai', state: 'no_data' },
+    ]);
   });
 });
