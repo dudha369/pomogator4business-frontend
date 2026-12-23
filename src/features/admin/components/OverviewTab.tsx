@@ -38,6 +38,10 @@ export function OverviewTab({ canAmnesty }: { canAmnesty: boolean }) {
     [t('admin.ov.wau'), o.wau],
     [t('admin.ov.mau'), o.mau],
     [t('admin.ov.banned'), o.banned],
+    [t('admin.ov.business'), o.business],
+    [t('admin.ov.paid'), `Pro ${o.paid_pro}, Max ${o.paid_max}`],
+    [t('admin.ov.archiveEntries'), o.archive_entries],
+    [t('admin.ov.archiveMedia'), Math.round(o.archive_bytes / 1024 / 1024)],
     [
       t('admin.ov.maintenance'),
       m
