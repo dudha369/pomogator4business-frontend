@@ -9,6 +9,7 @@ export const ROUTES = {
   alerts: '/alerts',
   linkscan: '/linkscan',
   userbot: '/userbot',
+  watch: '/watch',
   plan: '/plan',
   admin: '/admin',
 } as const;

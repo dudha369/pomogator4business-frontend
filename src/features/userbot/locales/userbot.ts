@@ -14,7 +14,7 @@ export const RU = {
   'userbot.consent1':
     'Сессия даёт полный доступ к аккаунту. На сервере она хранится только в зашифрованном виде, отключить её можно в любой момент.',
   'userbot.consent2':
-    'Юзербот читает только выбранные вами чаты и ничего не пишет от вашего имени.',
+    'Юзербот архивирует только выбранные вами чаты и ничего не пишет от вашего имени. Если включить ключевые слова или наблюдение за людьми, он также читает входящие в группах и каналах и профили и истории выбранных людей.',
   'userbot.consent3':
     'Вход по QR, код из SMS не нужен. Пароль облачной двухфакторной защиты, если он есть, проходит через сервер: он не сохраняется и не попадает в логи.',
   'userbot.consent4':
@@ -70,7 +70,7 @@ export const EN: Record<keyof typeof RU, string> = {
   'userbot.consent1':
     'The session gives full access to the account. It is stored on the server only encrypted, and you can disconnect it at any time.',
   'userbot.consent2':
-    'The userbot reads only the chats you choose and never writes on your behalf.',
+    'The userbot archives only the chats you choose and never writes on your behalf. If you turn on keywords or people watching, it also reads incoming messages in groups and channels and the profiles and stories of the chosen people.',
   'userbot.consent3':
     'Login is by QR, no SMS code needed. The cloud two-step password, if any, passes through the server: it is not stored and not logged.',
   'userbot.consent4':
@@ -126,7 +126,7 @@ export const UK: Record<keyof typeof RU, string> = {
   'userbot.consent1':
     'Сесія дає повний доступ до акаунта. На сервері вона зберігається лише в зашифрованому вигляді, відключити її можна будь-коли.',
   'userbot.consent2':
-    'Юзербот читає лише обрані вами чати й нічого не пише від вашого імені.',
+    'Юзербот архівує лише обрані вами чати й нічого не пише від вашого імені. Якщо ввімкнути ключові слова або спостереження за людьми, він також читає вхідні в групах і каналах та профілі й історії обраних людей.',
   'userbot.consent3':
     'Вхід за QR, код із SMS не потрібен. Пароль хмарного двоетапного захисту, якщо він є, проходить через сервер: він не зберігається й не потрапляє в логи.',
   'userbot.consent4':

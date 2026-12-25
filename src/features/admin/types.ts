@@ -17,6 +17,8 @@ export type TestNotifyOut = Schema<'AdminTestNotifyOut'>;
 export type FeatureName =
   | 'linkscan'
   | 'userbot'
+  | 'watch'
+  | 'userbot_stories'
   | 'mirrors'
   | 'ai'
   | 'games'
@@ -32,6 +34,8 @@ export type FeatureName =
 export const FEATURE_NAMES: readonly FeatureName[] = [
   'linkscan',
   'userbot',
+  'watch',
+  'userbot_stories',
   'mirrors',
   'ai',
   'games',
