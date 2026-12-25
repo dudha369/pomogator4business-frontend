@@ -98,6 +98,13 @@ export const router = createBrowserRouter([
               })),
           },
           {
+            path: 'watch',
+            lazy: () =>
+              import('@/features/watch/WatchPage').then((m) => ({
+                Component: m.WatchPage,
+              })),
+          },
+          {
             path: 'account',
             lazy: () =>
               import('@/features/account/AccountPage').then((m) => ({
