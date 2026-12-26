@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { postEvent, requestEmojiStatusAccess } from '@tma.js/sdk-react';
+import { requestEmojiStatusAccess } from '@tma.js/sdk-react';
 
 import { Section } from '@/shared/ui/Section';
 import { Switch } from '@/shared/ui/Switch';
@@ -10,6 +10,7 @@ import {
   useAccount,
   useChangeClockStyle,
   useChangeTimezone,
+  useGrantEmojiStatus,
   useSyncTimezoneName,
   useToggleEmojiStatus,
   useTogglePromo,
@@ -41,6 +42,7 @@ export function AccountPage() {
     return () => clearTimeout(timer);
   }, [refetch]);
   const toggleEmojiStatus = useToggleEmojiStatus();
+  const grantEmojiStatus = useGrantEmojiStatus();
   const togglePromo = useTogglePromo();
   const changeClockStyle = useChangeClockStyle();
   const changeTimezone = useChangeTimezone();
@@ -62,9 +64,7 @@ export function AccountPage() {
     try {
       const status = await requestEmojiStatusAccess({});
       if (status === 'allowed') {
-        postEvent('web_app_data_send', {
-          data: JSON.stringify({ emoji_status_access: true }),
-        });
+        await grantEmojiStatus.mutateAsync();
       } else {
         setAccessMessage(t('account.accessDenied'));
       }

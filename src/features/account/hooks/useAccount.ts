@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   fetchAccount,
   syncTimezoneName,
+  grantEmojiStatus,
   toggleEmojiStatus,
   updateEmojiStatusStyle,
   updatePromoOptOut,
@@ -26,6 +27,17 @@ function useAccountCache() {
         (prev) => prev && change(prev),
       ),
   };
+}
+
+export function useGrantEmojiStatus() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => grantEmojiStatus(true),
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.account });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.home });
+    },
+  });
 }
 
 export function useToggleEmojiStatus() {
