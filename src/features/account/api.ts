@@ -23,6 +23,10 @@ export const toggleEmojiStatus = (enabled: boolean) =>
     enabled,
   });
 
+/** Сообщить серверу, что Telegram выдал (или отозвал) доступ к эмодзи-статусу. */
+export const grantEmojiStatus = (granted: boolean) =>
+  apiPost<Schema<'EmojiStatusFlags'>>('/api/emoji-status/grant', { granted });
+
 /** Отказ от рекламных рассылок (служебные сообщения приходят всё равно). */
 export const updatePromoOptOut = (optOut: boolean) =>
   apiPost<Schema<'PromoOptOut'>>('/api/account/promo', { opt_out: optOut });
