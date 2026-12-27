@@ -4,18 +4,21 @@ import type { WatchState } from '@/features/watch/api';
 import { ChatPicker } from '@/features/watch/components/ChatPicker';
 import { CARD, INPUT, ROW } from '@/features/watch/components/styles';
 import { useSaveKeywords } from '@/features/watch/hooks/useWatch';
+import { pageOf } from '@/features/watch/lib';
 import { useLocale } from '@/shared/i18n';
-import { Section } from '@/shared/ui/Section';
+import { Pager } from '@/shared/ui/Pager';
 
 export function KeywordsSection({ state }: { state: WatchState }) {
   const { t } = useLocale();
   const [word, setWord] = useState('');
   const [picking, setPicking] = useState(false);
+  const [page, setPage] = useState(0);
   const save = useSaveKeywords();
   const keywords = state.keywords;
   const selected = keywords.mode === 'selected';
   const key = selected ? 'include' : 'exclude';
   const chats = keywords[key];
+  const words = pageOf(keywords.words, page, 12);
 
   const addWord = () => {
     if (!word.trim()) return;
@@ -24,7 +27,7 @@ export function KeywordsSection({ state }: { state: WatchState }) {
   };
 
   return (
-    <Section title={t('watch.keywords')}>
+    <section>
       <p className="section__hint mb-3">{t('watch.keywordsHint')}</p>
       {!state.userbot && (
         <p className="text-destructive mb-3 text-sm">
@@ -45,7 +48,7 @@ export function KeywordsSection({ state }: { state: WatchState }) {
         </button>
       </div>
       <div className="mb-3 flex flex-wrap gap-2">
-        {keywords.words.map((item) => (
+        {words.shown.map((item) => (
           <button
             aria-label={`${t('watch.remove')}: ${item}`}
             className="border-line bg-card text-fg rounded-full border px-3 py-1 text-sm"
@@ -62,6 +65,8 @@ export function KeywordsSection({ state }: { state: WatchState }) {
           </button>
         ))}
       </div>
+
+      <Pager onChange={setPage} page={words.page} pages={words.pages} />
 
       <div className="language-switch">
         {(['all', 'selected'] as const).map((mode) => (
@@ -119,6 +124,6 @@ export function KeywordsSection({ state }: { state: WatchState }) {
       {save.isError && (
         <p className="prefix-editor__error">{t('watch.saveError')}</p>
       )}
-    </Section>
+    </section>
   );
 }
