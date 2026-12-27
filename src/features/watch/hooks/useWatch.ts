@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
   addPerson,
+  checkPerson,
   fetchCandidates,
   fetchProfile,
   fetchWatch,
@@ -50,3 +51,17 @@ export const useSetStories = () =>
     setStories(userId, enabled),
   );
 export const useSaveKeywords = () => useWatchAction<Keywords>(saveKeywords);
+
+/** «Проверить сейчас»: обновляет и список, и открытую карточку. */
+export function useCheckNow(userId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => checkPerson(userId),
+    onSuccess: ({ state }) => {
+      queryClient.setQueryData(queryKeys.watch, state);
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.watchProfile(userId),
+      });
+    },
+  });
+}

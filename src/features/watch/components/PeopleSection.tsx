@@ -1,87 +1,81 @@
+import { ChevronRight, TriangleAlert, UserPlus } from 'lucide-react';
 import { useState } from 'react';
 
 import type { WatchState } from '@/features/watch/api';
-import { ProfileDetails } from '@/features/watch/components/ProfileDetails';
 import { CARD, ROW } from '@/features/watch/components/styles';
-import {
-  useAddPerson,
-  useCandidates,
-  useRemovePerson,
-  useSetStories,
-} from '@/features/watch/hooks/useWatch';
+import { useAddPerson, useCandidates } from '@/features/watch/hooks/useWatch';
+import { pageOf, timeAgo } from '@/features/watch/lib';
 import { useLocale } from '@/shared/i18n';
-import { Section } from '@/shared/ui/Section';
-import { Switch } from '@/shared/ui/Switch';
+import { Pager } from '@/shared/ui/Pager';
 
-export function PeopleSection({ state }: { state: WatchState }) {
-  const { t } = useLocale();
-  const [opened, setOpened] = useState<number | null>(null);
+const PAGE = 8;
+
+interface Props {
+  state: WatchState;
+  onOpen: (userId: number) => void;
+}
+
+export function PeopleSection({ state, onOpen }: Props) {
+  const { t, locale } = useLocale();
   const [adding, setAdding] = useState(false);
+  const [page, setPage] = useState(0);
+  const [candidatePage, setCandidatePage] = useState(0);
   const candidates = useCandidates(adding);
   const add = useAddPerson();
-  const remove = useRemovePerson();
-  const stories = useSetStories();
   const full = state.limit !== null && state.people.length >= state.limit;
+  const people = pageOf(state.people, page, PAGE);
+  const found = pageOf(candidates.data ?? [], candidatePage, PAGE);
 
   return (
-    <Section title={t('watch.people')}>
+    <section>
       <p className="section__hint mb-3">{t('watch.peopleHint')}</p>
-      {state.people.length > 0 && (
-        <div className={`${CARD} mb-3`}>
-          {state.people.map((person) => (
-            <div className="px-4 py-3" key={person.user_id}>
-              <button
-                aria-expanded={opened === person.user_id}
-                className="text-fg w-full text-left"
-                onClick={() =>
-                  setOpened(opened === person.user_id ? null : person.user_id)
-                }
-                type="button"
-              >
-                {person.name ?? t('watch.pending')}
-                {person.username && (
-                  <span className="text-hint"> @{person.username}</span>
-                )}
-              </button>
-              {opened === person.user_id && (
-                <div className="mt-3">
-                  <ProfileDetails userId={person.user_id} />
-                  <div className="mt-3 flex items-center justify-between gap-3">
-                    <span className="text-fg text-sm">
-                      {t('watch.stories')}
-                    </span>
-                    <Switch
-                      checked={person.stories}
-                      disabled={!state.userbot}
-                      onChange={(enabled) =>
-                        stories.mutate({ userId: person.user_id, enabled })
-                      }
-                    />
-                  </div>
-                  <button
-                    className="text-destructive mt-3 text-sm"
-                    onClick={() => remove.mutate(person.user_id)}
-                    type="button"
-                  >
-                    {t('watch.remove')}
-                  </button>
-                </div>
-              )}
-            </div>
+      <p className="section__hint mb-3">
+        {t('watch.interval')} {state.interval_minutes} {t('watch.minutes')}
+      </p>
+      {people.shown.length > 0 && (
+        <div className={CARD}>
+          {people.shown.map((person) => (
+            <button
+              className={`${ROW} w-full text-left`}
+              key={person.user_id}
+              onClick={() => onOpen(person.user_id)}
+              type="button"
+            >
+              <span className="min-w-0">
+                <span className="text-fg block truncate">
+                  {person.name ?? t('watch.pending')}
+                </span>
+                <span
+                  className={`flex items-center gap-1 text-xs ${person.error ? 'text-destructive' : 'text-hint'}`}
+                >
+                  {person.error && <TriangleAlert size={12} />}
+                  {person.paused
+                    ? t('watch.paused')
+                    : person.error
+                      ? t('watch.failed')
+                      : person.checked_at
+                        ? `${t('watch.checked')} ${timeAgo(person.checked_at, locale)}`
+                        : t('watch.pending')}
+                </span>
+              </span>
+              <ChevronRight className="text-hint shrink-0" size={18} />
+            </button>
           ))}
         </div>
       )}
+      <Pager onChange={setPage} page={people.page} pages={people.pages} />
 
       {full ? (
-        <p className="section__hint">
+        <p className="section__hint mt-3">
           {t('watch.limit')} {state.limit}
         </p>
       ) : (
         <button
-          className="text-accent text-sm"
+          className="text-accent mt-3 flex items-center gap-2 text-sm"
           onClick={() => setAdding(!adding)}
           type="button"
         >
+          <UserPlus size={16} />
           {t(adding ? 'watch.close' : 'watch.add')}
         </button>
       )}
@@ -95,7 +89,7 @@ export function PeopleSection({ state }: { state: WatchState }) {
               {t('watch.noCandidates')}
             </p>
           )}
-          {candidates.data?.map((person) => (
+          {found.shown.map((person) => (
             <button
               className={`${ROW} text-fg w-full text-left`}
               disabled={add.isPending}
@@ -103,15 +97,22 @@ export function PeopleSection({ state }: { state: WatchState }) {
               onClick={() => add.mutate(person.user_id)}
               type="button"
             >
-              <span>{person.name}</span>
-              <span className="text-accent">+</span>
+              <span className="min-w-0 truncate">{person.name}</span>
+              <UserPlus className="text-accent shrink-0" size={16} />
             </button>
           ))}
         </div>
       )}
-      {(add.isError || remove.isError || stories.isError) && (
+      {adding && !full && (
+        <Pager
+          onChange={setCandidatePage}
+          page={found.page}
+          pages={found.pages}
+        />
+      )}
+      {add.isError && (
         <p className="prefix-editor__error">{t('watch.saveError')}</p>
       )}
-    </Section>
+    </section>
   );
 }

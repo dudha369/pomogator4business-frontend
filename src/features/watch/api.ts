@@ -20,5 +20,7 @@ export const setStories = (userId: number, enabled: boolean) =>
   request<WatchState>(`/api/watch/people/${userId}`, 'PATCH', {
     enabled,
   }).then((res) => res.data);
+export const checkPerson = (userId: number) =>
+  apiPost<Schema<'CheckOut'>>(`/api/watch/people/${userId}/check`, {});
 export const saveKeywords = (keywords: Keywords) =>
   apiPut<WatchState>('/api/watch/keywords', keywords);
