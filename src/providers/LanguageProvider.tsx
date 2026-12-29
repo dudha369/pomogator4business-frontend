@@ -63,7 +63,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         } catch {
           // initData недоступен — остаёмся на дефолте
         }
-        setLocaleState(fromTelegramLocale(tgLanguage));
+        setLocaleState(
+          fromTelegramLocale(tgLanguage ?? navigator.language.slice(0, 2)),
+        );
       }
     });
 

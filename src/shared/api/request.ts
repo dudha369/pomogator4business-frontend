@@ -1,6 +1,7 @@
 import axios, { type AxiosError } from 'axios';
 import { initData, retrieveRawInitData } from '@tma.js/sdk-react';
 import { ApiError, apiErrorFromResponse } from '@/shared/api/ApiError';
+import { getWebToken, setWebToken } from '@/shared/api/webSession';
 import { API_BASE_URL } from '@/shared/api/config';
 import { GLOBAL_BLOCK_CODES } from '@/shared/lib/errorCatalog';
 
@@ -24,7 +25,9 @@ export function getInitDataRaw(): string | undefined {
 
 export function initDataHeader(): Record<string, string> {
   const raw = getInitDataRaw();
-  return raw ? { [INIT_DATA_HEADER]: raw } : {};
+  if (raw) return { [INIT_DATA_HEADER]: raw };
+  const token = getWebToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 function toApiError(error: AxiosError): ApiError {
@@ -60,8 +63,9 @@ const http = axios.create({
 });
 
 http.interceptors.request.use((config) => {
-  const raw = getInitDataRaw();
-  if (raw) config.headers.set(INIT_DATA_HEADER, raw);
+  for (const [name, value] of Object.entries(initDataHeader())) {
+    config.headers.set(name, value);
+  }
   return config;
 });
 
@@ -72,7 +76,18 @@ http.interceptors.response.use(
     if (!axios.isAxiosError(error)) return Promise.reject(error);
 
     const apiError = toApiError(error);
-    if (blocksApp(apiError)) {
+    const web = !getInitDataRaw() && !!getWebToken();
+    if (web && apiError.status === 401) {
+      // веб-сеанс истёк или отозван: снова экран входа
+      setWebToken(null);
+      window.location.reload();
+    }
+    // из браузера эти разделы закрыты: это отказ страницы, а не всего приложения
+    const closedForWeb =
+      web &&
+      apiError.status === 403 &&
+      /^\/api\/(admin|userbot)/.test(error.config?.url ?? '');
+    if (!closedForWeb && blocksApp(apiError)) {
       authEvents.dispatchEvent(
         new CustomEvent('blocked', { detail: apiError }),
       );

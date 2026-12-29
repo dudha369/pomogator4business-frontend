@@ -19,6 +19,7 @@ export type FeatureName =
   | 'userbot'
   | 'watch'
   | 'userbot_stories'
+  | 'web_login'
   | 'mirrors'
   | 'ai'
   | 'games'
@@ -36,6 +37,7 @@ export const FEATURE_NAMES: readonly FeatureName[] = [
   'userbot',
   'watch',
   'userbot_stories',
+  'web_login',
   'mirrors',
   'ai',
   'games',

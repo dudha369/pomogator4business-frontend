@@ -9,6 +9,7 @@ import { settingsButton } from '@tma.js/sdk-react';
 
 import { LoadingScreen } from '@/shared/ui/loading/LoadingScreen';
 import { ErrorScreen } from '@/shared/ui/loading/ErrorScreen';
+import { WebLoginScreen } from '@/features/webLogin/WebLoginScreen';
 import { NavBar } from '@/shared/ui/NavBar/NavBar';
 
 import { useTelegram } from '@/shared/hooks/useTelegram';
@@ -89,7 +90,7 @@ export function App() {
       {session.status === 'booting' ? (
         <LoadingScreen />
       ) : session.status === 'auth_error' ? (
-        <ErrorScreen kind="no_telegram" />
+        <WebLoginScreen />
       ) : session.status === 'error' ? (
         <ErrorScreen
           error={session.error}
