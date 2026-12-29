@@ -16,6 +16,7 @@ import * as settings from '@/features/settings/locales/settings';
 import * as userbot from '@/features/userbot/locales/userbot';
 import * as billing from '@/features/billing/locales/billing';
 import * as watch from '@/features/watch/locales/watch';
+import * as setup from '@/features/onboarding/locales/onboarding';
 import * as web from '@/features/webLogin/locales/webLogin';
 
 // Явный реестр вместо import.meta.glob: типы ключей выводятся из RU-словарей,
@@ -40,6 +41,7 @@ const ru = {
   ...billing.RU,
   ...watch.RU,
   ...web.RU,
+  ...setup.RU,
 };
 
 export type TranslationKey = keyof typeof ru;
@@ -70,6 +72,7 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...billing.EN,
     ...watch.EN,
     ...web.EN,
+    ...setup.EN,
   },
   uk: {
     ...common.UK,
@@ -90,5 +93,6 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...billing.UK,
     ...watch.UK,
     ...web.UK,
+    ...setup.UK,
   },
 };

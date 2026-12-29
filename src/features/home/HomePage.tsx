@@ -7,6 +7,7 @@ import { useHome } from '@/features/home/hooks/useHome';
 import { HomeCounters } from '@/features/home/components/HomeCounters';
 import { HomeQuickToggles } from '@/features/home/components/HomeQuickToggles';
 import { RecentActivityItem } from '@/features/home/components/RecentActivityItem';
+import { SetupChecklist } from '@/features/onboarding/SetupChecklist';
 import { PingBadge } from '@/features/ping/PingBadge';
 import { ErrorState } from '@/shared/ui/loading/ErrorState';
 
@@ -47,6 +48,8 @@ export function HomePage() {
           )}
         </div>
       </div>
+
+      <SetupChecklist connected={summary.connected} />
 
       {summary.stats && <HomeCounters stats={summary.stats} />}
 
