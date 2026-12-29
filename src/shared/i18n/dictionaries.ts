@@ -16,6 +16,7 @@ import * as settings from '@/features/settings/locales/settings';
 import * as userbot from '@/features/userbot/locales/userbot';
 import * as billing from '@/features/billing/locales/billing';
 import * as watch from '@/features/watch/locales/watch';
+import * as privacy from '@/features/privacy/locales/privacy';
 import * as setup from '@/features/onboarding/locales/onboarding';
 import * as web from '@/features/webLogin/locales/webLogin';
 
@@ -42,6 +43,7 @@ const ru = {
   ...watch.RU,
   ...web.RU,
   ...setup.RU,
+  ...privacy.RU,
 };
 
 export type TranslationKey = keyof typeof ru;
@@ -73,6 +75,7 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...watch.EN,
     ...web.EN,
     ...setup.EN,
+    ...privacy.EN,
   },
   uk: {
     ...common.UK,
@@ -94,5 +97,6 @@ export const TRANSLATIONS: Record<LocaleCode, Dict> = {
     ...watch.UK,
     ...web.UK,
     ...setup.UK,
+    ...privacy.UK,
   },
 };

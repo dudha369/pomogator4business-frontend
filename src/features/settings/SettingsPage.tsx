@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { PrivacySection } from '@/features/privacy/PrivacySection';
 import { WebSessions } from '@/features/webLogin/WebSessions';
 import { ApiError } from '@/shared/api/client';
 
@@ -202,6 +203,7 @@ function SettingsContent({
           </>
         )}
       </Section>
+      <PrivacySection />
       <WebSessions />
     </div>
   );

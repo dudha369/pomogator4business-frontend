@@ -1,3 +1,4 @@
+import { decryptPage } from '@/features/privacy/decrypt';
 import { apiDelete, apiGet, apiPost, apiPut } from '@/shared/api/client';
 import type {
   ArchiveDeleteResult,
@@ -41,7 +42,9 @@ export async function fetchArchivePage(
   if (from !== null) params.set('date_from', String(from));
   if (to !== null) params.set('date_to', String(to));
   params.set('sort', filters.sort);
-  return apiGet<ArchivePage>(`/api/archive?${params.toString()}`);
+  return decryptPage(
+    await apiGet<ArchivePage>(`/api/archive?${params.toString()}`),
+  );
 }
 
 export async function fetchArchivePrefs(): Promise<ArchivePrefsResponse> {
