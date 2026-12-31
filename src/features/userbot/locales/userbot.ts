@@ -1,4 +1,15 @@
 export const RU = {
+  'userbot.status.paused': 'Приостановлен',
+  'userbot.pausedHint':
+    'Юзербот сейчас недоступен на вашем тарифе или выключен администратором. Сессия сохранена.',
+  'userbot.passwordChecking': 'Проверяем пароль…',
+  'userbot.error.network': 'Нет связи с Telegram. Попробуйте ещё раз.',
+  'userbot.why.waiting_lock':
+    'Ждём, пока освободится предыдущий запуск сервера.',
+  'userbot.why.timeout': 'Telegram долго не отвечает. Попытки продолжаются.',
+  'userbot.why.network': 'Нет связи с Telegram. Попытки продолжаются.',
+  'userbot.why.flood': 'Telegram просит подождать.',
+  'userbot.why.other': 'Не получается подключиться. Попытки продолжаются.',
   'userbot.title': 'Юзербот',
   'userbot.link': 'Юзербот',
   'userbot.loading': 'Загрузка…',
@@ -54,6 +65,17 @@ export const RU = {
 };
 
 export const EN: Record<keyof typeof RU, string> = {
+  'userbot.status.paused': 'Paused',
+  'userbot.pausedHint':
+    'The userbot is not available on your plan or is turned off by the admin. The session is kept.',
+  'userbot.passwordChecking': 'Checking the password…',
+  'userbot.error.network': 'No connection to Telegram. Try again.',
+  'userbot.why.waiting_lock':
+    'Waiting for the previous server instance to let go.',
+  'userbot.why.timeout': 'Telegram is slow to respond. Still trying.',
+  'userbot.why.network': 'No connection to Telegram. Still trying.',
+  'userbot.why.flood': 'Telegram asks to wait.',
+  'userbot.why.other': 'Cannot connect. Still trying.',
   'userbot.title': 'Userbot',
   'userbot.link': 'Userbot',
   'userbot.loading': 'Loading…',
@@ -110,6 +132,17 @@ export const EN: Record<keyof typeof RU, string> = {
 };
 
 export const UK: Record<keyof typeof RU, string> = {
+  'userbot.status.paused': 'Призупинено',
+  'userbot.pausedHint':
+    'Юзербот зараз недоступний на вашому тарифі або вимкнений адміністратором. Сесію збережено.',
+  'userbot.passwordChecking': 'Перевіряємо пароль…',
+  'userbot.error.network': 'Немає зв’язку з Telegram. Спробуйте ще раз.',
+  'userbot.why.waiting_lock':
+    'Чекаємо, поки звільниться попередній запуск сервера.',
+  'userbot.why.timeout': 'Telegram довго не відповідає. Спроби тривають.',
+  'userbot.why.network': 'Немає зв’язку з Telegram. Спроби тривають.',
+  'userbot.why.flood': 'Telegram просить зачекати.',
+  'userbot.why.other': 'Не вдається підключитися. Спроби тривають.',
   'userbot.title': 'Юзербот',
   'userbot.link': 'Юзербот',
   'userbot.loading': 'Завантаження…',

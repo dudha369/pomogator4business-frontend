@@ -13,6 +13,7 @@ const LOGIN_ERRORS: Record<string, TranslationKey> = {
   too_many_attempts: 'userbot.error.too_many_attempts',
   expired: 'userbot.error.expired',
   flood: 'userbot.error.flood',
+  network: 'userbot.error.network',
   storage: 'userbot.error.storage',
   failed: 'userbot.error.failed',
 };
@@ -85,11 +86,17 @@ export function QrCard({ login }: { login: Login }) {
 
 interface PasswordProps {
   busy: boolean;
+  checking: boolean;
   error: string | null;
   onSubmit: (password: string) => void;
 }
 
-export function PasswordCard({ busy, error, onSubmit }: PasswordProps) {
+export function PasswordCard({
+  busy,
+  checking,
+  error,
+  onSubmit,
+}: PasswordProps) {
   const { t } = useLocale();
   const [password, setPassword] = useState('');
 
@@ -114,11 +121,11 @@ export function PasswordCard({ busy, error, onSubmit }: PasswordProps) {
       <ErrorLine code={error} />
       <button
         className={BUTTON}
-        disabled={busy || !password}
+        disabled={busy || checking || !password}
         onClick={submit}
         type="button"
       >
-        {t('userbot.passwordSubmit')}
+        {t(checking ? 'userbot.passwordChecking' : 'userbot.passwordSubmit')}
       </button>
     </div>
   );
