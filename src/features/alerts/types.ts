@@ -12,6 +12,7 @@ const ALERT_CODES = [
   'data_key_missing',
   'userbot_disconnected',
   'userbot_session_revoked',
+  'userbot_logout_failed',
   'dangerous_link',
   'dangerous_file',
   'file_unchecked',

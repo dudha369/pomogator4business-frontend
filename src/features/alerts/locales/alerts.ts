@@ -33,6 +33,9 @@ export const RU = {
   'alert.userbot_disconnected.title': 'Юзербот отключился',
   'alert.userbot_disconnected.text':
     'Связь с аккаунтом через юзербота потеряна и не восстанавливается. Бот продолжит пытаться; если не поможет, переподключите юзербота.',
+  'alert.userbot_logout_failed.title': 'Проверьте «Устройства»',
+  'alert.userbot_logout_failed.text':
+    'Юзербот отключён и его сессия у нас удалена, но Telegram не подтвердил выход. Если в «Настройки → Устройства» остался сеанс «Помогатор», завершите его.',
   'alert.userbot_session_revoked.title': 'Сеанс юзербота завершён',
   'alert.userbot_session_revoked.text':
     'Telegram завершил сеанс юзербота (возможно, вы вышли из устройства в настройках Telegram). Подключите его заново.',
@@ -86,6 +89,9 @@ export const EN: Record<keyof typeof RU, string> = {
   'alert.userbot_disconnected.title': 'Userbot disconnected',
   'alert.userbot_disconnected.text':
     'The connection to your account through the userbot was lost and is not recovering. The bot keeps trying; if that does not help, reconnect the userbot.',
+  'alert.userbot_logout_failed.title': 'Check your Devices',
+  'alert.userbot_logout_failed.text':
+    'The userbot is disconnected and its session is deleted here, but Telegram did not confirm the logout. If a “Pomogator” session is still listed in Settings → Devices, end it.',
   'alert.userbot_session_revoked.title': 'Userbot session ended',
   'alert.userbot_session_revoked.text':
     'Telegram ended the userbot session (you may have logged out that device in Telegram settings). Connect it again.',
@@ -139,6 +145,9 @@ export const UK: Record<keyof typeof RU, string> = {
   'alert.userbot_disconnected.title': 'Юзербот відключився',
   'alert.userbot_disconnected.text':
     "Зв'язок з акаунтом через юзербота втрачено й не відновлюється. Бот продовжить спроби; якщо не допоможе, підключіть юзербота знову.",
+  'alert.userbot_logout_failed.title': 'Перевірте «Пристрої»',
+  'alert.userbot_logout_failed.text':
+    'Юзербота відключено, його сесію в нас видалено, але Telegram не підтвердив вихід. Якщо в «Налаштування → Пристрої» лишився сеанс «Помогатор», завершіть його.',
   'alert.userbot_session_revoked.title': 'Сеанс юзербота завершено',
   'alert.userbot_session_revoked.text':
     'Telegram завершив сеанс юзербота (можливо, ви вийшли з пристрою в налаштуваннях Telegram). Підключіть його знову.',

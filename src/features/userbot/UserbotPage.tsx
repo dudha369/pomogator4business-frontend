@@ -30,7 +30,7 @@ export function UserbotPage() {
     );
   }
 
-  const { reason, status, username, login } = state.data;
+  const { reason, status, username, login, error } = state.data;
   const actionFailed =
     start.isError || submitPassword.isError || disconnect.isError;
 
@@ -65,6 +65,7 @@ export function UserbotPage() {
       {status === 'login' && login?.state === 'password' && (
         <PasswordCard
           busy={submitPassword.isPending}
+          checking={login.checking}
           error={login.error}
           onSubmit={(password) => submitPassword.mutate(password)}
         />
@@ -75,12 +76,14 @@ export function UserbotPage() {
 
       {(status === 'connected' ||
         status === 'connecting' ||
+        status === 'paused' ||
         status === 'removing') && (
         <ConnectedCard
           busy={disconnect.isPending}
           onDisconnect={() => disconnect.mutate()}
           status={status}
           username={username}
+          why={error}
         />
       )}
 

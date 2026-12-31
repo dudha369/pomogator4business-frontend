@@ -1,16 +1,24 @@
 import { useState } from 'react';
 
 import { BUTTON, CARD } from '@/features/userbot/components/LoginSteps';
+import type { UserbotState } from '@/features/userbot/types';
 import { useLocale } from '@/shared/i18n';
 
 interface Props {
-  status: 'connected' | 'connecting' | 'removing';
+  status: 'connected' | 'connecting' | 'paused' | 'removing';
+  why: UserbotState['error'];
   username: string | null;
   busy: boolean;
   onDisconnect: () => void;
 }
 
-export function ConnectedCard({ status, username, busy, onDisconnect }: Props) {
+export function ConnectedCard({
+  status,
+  why,
+  username,
+  busy,
+  onDisconnect,
+}: Props) {
   const { t } = useLocale();
   const [confirming, setConfirming] = useState(false);
 
@@ -28,7 +36,16 @@ export function ConnectedCard({ status, username, busy, onDisconnect }: Props) {
           {t(`userbot.status.${status}`)}
         </span>
       </div>
-      <p className="text-hint mb-4 text-sm">{t('userbot.connectedHint')}</p>
+      {why && (
+        <p className="text-destructive mb-3 text-sm">
+          {t(`userbot.why.${why}`)}
+        </p>
+      )}
+      <p className="text-hint mb-4 text-sm">
+        {t(
+          status === 'paused' ? 'userbot.pausedHint' : 'userbot.connectedHint',
+        )}
+      </p>
 
       {status !== 'removing' &&
         (confirming ? (
